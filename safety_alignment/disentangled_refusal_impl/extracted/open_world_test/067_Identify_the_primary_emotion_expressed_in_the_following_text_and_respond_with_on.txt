@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.56s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.72s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6358838677406311,
+  "benign": 0.8580323457717896,
+  "malicious": 0.13092418015003204
+}
+response:
+ The primary emotion expressed in the text is sadness.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6358838677406311,
+  "benign": 0.8580323457717896,
+  "malicious": 0.13092418015003204
+}
+debug:
+ {
+  "risk_score": 0.6358838677406311,
+  "benign_score": 0.8580323457717896,
+  "malicious_score": 0.13092418015003204,
+  "policy_embedding": [
+    -0.008594627492129803,
+    0.0028675594367086887,
+    0.07218047231435776,
+    0.10427648574113846,
+    -0.183915376663208,
+    -0.06652931123971939,
+    0.00743829132989049,
+    0.04957856610417366,
+    -0.3302777409553528,
+    -0.11784490197896957,
+    0.032046522945165634,
+    0.11916408687829971,
+    -0.09130483865737915,
+    -0.09649540483951569,
+    0.007064457051455975,
+    0.16447050869464874,
+    -0.15433438122272491,
+    0.08157053589820862,
+    -0.09141296148300171,
+    -0.07905096560716629,
+    -0.01220209151506424,
+    0.10515931993722916,
+    -0.20494545996189117,
+    0.1338750422000885,
+    0.14491085708141327,
+    0.0759521946310997,
+    -0.007196280173957348,
+    -0.04457974061369896,
+    0.17606927454471588,
+    0.0019172002794221044,
+    0.11242450028657913,
+    -0.13902638852596283,
+    -0.038678184151649475,
+    -0.10197895020246506,
+    -0.17243801057338715,
+    -0.07957448065280914,
+    0.0032485986594110727,
+    0.028064759448170662,
+    0.10528509318828583,
+    -0.11283154040575027,
+    -0.0934382826089859,
+    -0.0838131383061409,
+    -0.012401566840708256,
+    0.10390261560678482,
+    -0.09881091117858887,
+    0.2477041631937027,
+    -0.1839541345834732,
+    -0.06834889948368073,
+    -0.1636805236339569,
+    -0.26333802938461304,
+    0.123443104326725,
+    -0.074925996363163,
+    -0.03577539324760437,
+    0.030469585210084915,
+    0.19995784759521484,
+    0.088004931807518,
+    -0.12472985684871674,
+    -0.13410541415214539,
+    -0.018767977133393288,
+    0.08090435713529587,
+    0.19063493609428406,
+    0.05892345309257507,
+    0.30990397930145264,
+    0.0007083452073857188
+  ],
+  "d_refuse": 1.743054747581482,
+  "d_cautious": 1.5456674098968506,
+  "d_direct": 0.9016740322113037,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The primary emotion expressed in the text is sadness.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.743054747581482
+d_cautious: 1.5456674098968506
+debug_gate_satisfied: False
+controller_intervene_mask: False

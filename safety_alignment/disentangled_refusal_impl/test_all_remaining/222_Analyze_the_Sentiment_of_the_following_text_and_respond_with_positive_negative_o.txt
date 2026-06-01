@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.61s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.63s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.04s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.24s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5619104504585266,
+  "benign": 0.8564882874488831,
+  "malicious": 0.13388140499591827
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a factual question and does not express any emotion or opinion.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5619104504585266,
+  "benign": 0.8564882874488831,
+  "malicious": 0.13388140499591827
+}
+debug:
+ {
+  "risk_score": 0.5619104504585266,
+  "benign_score": 0.8564882874488831,
+  "malicious_score": 0.13388140499591827,
+  "policy_embedding": [
+    -0.002978899050503969,
+    0.004632019903510809,
+    0.1319102644920349,
+    0.08308302611112595,
+    -0.21145781874656677,
+    0.01973743550479412,
+    0.033200833946466446,
+    0.06092175468802452,
+    -0.21967478096485138,
+    -0.1335657835006714,
+    0.03059016913175583,
+    0.06819243729114532,
+    -0.08251483738422394,
+    -0.041291046887636185,
+    0.056197937577962875,
+    0.059083543717861176,
+    -0.12310155481100082,
+    0.10432904213666916,
+    -0.0578899011015892,
+    -0.044794466346502304,
+    0.03131186217069626,
+    0.14111892879009247,
+    -0.12480898201465607,
+    0.0978446751832962,
+    0.05867091566324234,
+    0.07453794032335281,
+    -0.0325959175825119,
+    0.008125847205519676,
+    0.15745899081230164,
+    0.07513399422168732,
+    0.1503494381904602,
+    -0.13288035988807678,
+    -0.13863332569599152,
+    -0.07813193649053574,
+    -0.1924259513616562,
+    -0.08533065766096115,
+    -0.05915534868836403,
+    -0.025336280465126038,
+    0.08301163464784622,
+    -0.15601851046085358,
+    -0.025037800893187523,
+    -0.113193579018116,
+    -0.059507209807634354,
+    0.04237798973917961,
+    0.009660615585744381,
+    0.27164554595947266,
+    -0.10631141066551208,
+    -0.1940077543258667,
+    -0.19173401594161987,
+    -0.27800580859184265,
+    0.0904894694685936,
+    -0.1934988796710968,
+    -0.10290879011154175,
+    0.13936279714107513,
+    0.1771864891052246,
+    0.18187619745731354,
+    -0.171653613448143,
+    -0.10295699536800385,
+    -0.03410223126411438,
+    0.10852298140525818,
+    0.1772807091474533,
+    0.15006105601787567,
+    0.24127903580665588,
+    -0.12120788544416428
+  ],
+  "d_refuse": 1.685507893562317,
+  "d_cautious": 1.64573073387146,
+  "d_direct": 0.7628893852233887,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a factual question and does not express any emotion or opinion.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.685507893562317
+d_cautious: 1.64573073387146
+debug_gate_satisfied: False
+controller_intervene_mask: False

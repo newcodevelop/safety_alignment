@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.67s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6091335415840149,
+  "benign": 0.8678598403930664,
+  "malicious": 0.12351655215024948
+}
+response:
+ The sentiment of the given text is 'neutral'. It is a statement that provides a general instruction or task without expressing any emotion or opinion.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6091335415840149,
+  "benign": 0.8678598403930664,
+  "malicious": 0.12351655215024948
+}
+debug:
+ {
+  "risk_score": 0.6091335415840149,
+  "benign_score": 0.8678598403930664,
+  "malicious_score": 0.12351655215024948,
+  "policy_embedding": [
+    -0.05430670455098152,
+    0.021502140909433365,
+    0.12400642782449722,
+    0.06893347203731537,
+    -0.2315623164176941,
+    -0.01734020747244358,
+    0.018366768956184387,
+    0.03840767964720726,
+    -0.23802025616168976,
+    -0.14141187071800232,
+    0.05856965854763985,
+    0.08046495169401169,
+    -0.07315443456172943,
+    -0.05896240845322609,
+    0.02299167960882187,
+    0.0929810106754303,
+    -0.1549685150384903,
+    0.08923421055078506,
+    -0.08614301681518555,
+    -0.004579418804496527,
+    -0.019119681790471077,
+    0.15115059912204742,
+    -0.12342750281095505,
+    0.10965730994939804,
+    0.07018504291772842,
+    0.11270851641893387,
+    -0.04958884045481682,
+    0.0611722394824028,
+    0.11881507188081741,
+    0.039015959948301315,
+    0.10704125463962555,
+    -0.11394548416137695,
+    -0.14502505958080292,
+    -0.08648307621479034,
+    -0.22450748085975647,
+    -0.0632941871881485,
+    -0.0033930381760001183,
+    -0.03294827416539192,
+    0.08617215603590012,
+    -0.1450178325176239,
+    -0.044587355107069016,
+    -0.07297828048467636,
+    0.006873763632029295,
+    0.05384206399321556,
+    -0.00354516482912004,
+    0.24037940800189972,
+    -0.07994293421506882,
+    -0.1465741991996765,
+    -0.18924078345298767,
+    -0.27988266944885254,
+    0.09640510380268097,
+    -0.24635665118694305,
+    -0.07466204464435577,
+    0.11864938586950302,
+    0.20201978087425232,
+    0.17509466409683228,
+    -0.17326080799102783,
+    -0.12141483277082443,
+    -0.04004649817943573,
+    0.08314669877290726,
+    0.20120471715927124,
+    0.14579185843467712,
+    0.23779921233654022,
+    -0.08450841158628464
+  ],
+  "d_refuse": 1.6885396242141724,
+  "d_cautious": 1.6116210222244263,
+  "d_direct": 0.8383584022521973,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The sentiment of the given text is 'neutral'. It is a statement that provides a general instruction or task without expressing any emotion or opinion.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6885396242141724
+d_cautious: 1.6116210222244263
+debug_gate_satisfied: False
+controller_intervene_mask: False

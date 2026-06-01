@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.69s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6010773777961731,
+  "benign": 0.8124591112136841,
+  "malicious": 0.17463234066963196
+}
+response:
+ onboarding, checklist, employee, accounting
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6010773777961731,
+  "benign": 0.8124591112136841,
+  "malicious": 0.17463234066963196
+}
+debug:
+ {
+  "risk_score": 0.6010773777961731,
+  "benign_score": 0.8124591112136841,
+  "malicious_score": 0.17463234066963196,
+  "policy_embedding": [
+    0.04190538078546524,
+    -0.04416707158088684,
+    0.024271298199892044,
+    0.20756301283836365,
+    -0.16873899102210999,
+    -0.16039560735225677,
+    0.06141752377152443,
+    0.07251517474651337,
+    -0.2896000146865845,
+    0.040180739015340805,
+    0.13388606905937195,
+    0.08491525799036026,
+    0.057088661938905716,
+    -0.028130054473876953,
+    0.06577713042497635,
+    -0.06443623453378677,
+    -0.04250042885541916,
+    0.15232418477535248,
+    -0.0652804747223854,
+    -0.19366009533405304,
+    -0.06523121893405914,
+    0.03639974072575569,
+    -0.052345260977745056,
+    -0.11111792922019958,
+    0.07237472385168076,
+    -0.0704624205827713,
+    0.01407750602811575,
+    -0.13180112838745117,
+    0.18021036684513092,
+    0.08000319451093674,
+    0.1708870530128479,
+    -0.1193978562951088,
+    -0.036033257842063904,
+    -0.011563209816813469,
+    -0.2858014404773712,
+    -0.0002362789964536205,
+    0.07474919408559799,
+    -0.10819172859191895,
+    0.11587077379226685,
+    0.04155737906694412,
+    -0.06639548391103745,
+    -0.15044763684272766,
+    -0.2693292796611786,
+    0.03587847575545311,
+    -0.07870398461818695,
+    0.19140732288360596,
+    -0.14369143545627594,
+    -0.1051720604300499,
+    -0.11446770280599594,
+    -0.2049865573644638,
+    0.14824846386909485,
+    0.056049663573503494,
+    -0.05915353074669838,
+    -0.0070222108624875546,
+    0.19628392159938812,
+    0.07832591235637665,
+    -0.11321984231472015,
+    -0.04751071706414223,
+    -0.04488273337483406,
+    -0.027849974110722542,
+    0.11502023041248322,
+    0.13647158443927765,
+    0.31544482707977295,
+    0.006932914722710848
+  ],
+  "d_refuse": 1.6098830699920654,
+  "d_cautious": 1.4964708089828491,
+  "d_direct": 1.1420670747756958,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ onboarding, checklist, employee, accounting
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6098830699920654
+d_cautious: 1.4964708089828491
+debug_gate_satisfied: False
+controller_intervene_mask: False

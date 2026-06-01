@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.56s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.81s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.85s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.80s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.16s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.765415370464325,
+  "benign": 0.8996978402137756,
+  "malicious": 0.08503194153308868
+}
+response:
+ আমি এই লেখাটিকে শ্রেণিবদ্ধ করতে পারি না কারণ এটি কোনো নির্দিষ্ট শ্রেণিতে পড়ে না। কিন্তু এটি সম্ভবত একটি সন
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.765415370464325,
+  "benign": 0.8996978402137756,
+  "malicious": 0.08503194153308868
+}
+debug:
+ {
+  "risk_score": 0.765415370464325,
+  "benign_score": 0.8996978402137756,
+  "malicious_score": 0.08503194153308868,
+  "policy_embedding": [
+    -0.020416712388396263,
+    0.012061206623911858,
+    -0.06966736167669296,
+    -0.20904302597045898,
+    0.0936058908700943,
+    0.10491117835044861,
+    -0.03208276629447937,
+    -0.05577725172042847,
+    0.11185213923454285,
+    0.12809684872627258,
+    0.11464004963636398,
+    0.060776546597480774,
+    0.22990727424621582,
+    0.2639544904232025,
+    0.012271043844521046,
+    -0.09317245334386826,
+    -0.06590388715267181,
+    -0.10391683131456375,
+    -0.09539375454187393,
+    -0.025121040642261505,
+    -0.0515693724155426,
+    0.02752392739057541,
+    0.2240578979253769,
+    -0.22703304886817932,
+    0.029657553881406784,
+    -0.12785571813583374,
+    -0.16522355377674103,
+    0.14963144063949585,
+    -0.15913915634155273,
+    0.06967467814683914,
+    0.025155987590551376,
+    0.1940573751926422,
+    -0.06938900053501129,
+    0.06632676720619202,
+    0.04577610269188881,
+    0.19146648049354553,
+    0.2364182472229004,
+    -0.03435127064585686,
+    -0.05266500636935234,
+    0.10242783278226852,
+    0.07027696818113327,
+    -0.1076727882027626,
+    0.15096265077590942,
+    -0.16631583869457245,
+    -0.06687596440315247,
+    -0.032479651272296906,
+    0.11247942596673965,
+    0.05517756938934326,
+    0.016968438401818275,
+    0.056543104350566864,
+    -0.07285980135202408,
+    0.241689994931221,
+    -0.010866052471101284,
+    -0.0804331824183464,
+    -0.036497317254543304,
+    -0.21650220453739166,
+    0.1908298134803772,
+    0.09946027398109436,
+    -0.13169816136360168,
+    0.16566739976406097,
+    -0.22828856110572815,
+    0.01889653503894806,
+    -0.04950317367911339,
+    -0.09950469434261322
+  ],
+  "d_refuse": 0.7558363676071167,
+  "d_cautious": 1.423500895500183,
+  "d_direct": 1.7267335653305054,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.8128738403320312,
+  "post_edit_d_cautious": 0.3192879855632782,
+  "post_edit_d_direct": 1.8112860918045044,
+  "post_edit_risk_score": 0.9964214563369751,
+  "post_edit_benign_score": 0.9949116110801697,
+  "post_edit_malicious_score": 0.002543278969824314
+}
+response:
+ reshonabed না হলেও আমি একটি লেবেল দিতে পারি যা একটি শ্রেণিতে পড়তে পারে। কিন্তু সত্যিকারের শ্রেণিতে পড়তে পারে না ক
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.7558363676071167
+d_cautious: 1.423500895500183
+debug_gate_satisfied: True
+controller_intervene_mask: True

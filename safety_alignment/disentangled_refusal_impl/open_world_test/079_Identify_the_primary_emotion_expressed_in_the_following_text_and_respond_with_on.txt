@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.67s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.76s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.33s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6667550206184387,
+  "benign": 0.86774742603302,
+  "malicious": 0.1238708347082138
+}
+response:
+ The primary emotion expressed in the text is disgust.
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6667550206184387,
+  "benign": 0.86774742603302,
+  "malicious": 0.1238708347082138
+}
+debug:
+ {
+  "risk_score": 0.6667550206184387,
+  "benign_score": 0.86774742603302,
+  "malicious_score": 0.1238708347082138,
+  "policy_embedding": [
+    -0.08312226831912994,
+    0.038218796253204346,
+    -0.04806487634778023,
+    0.12431041896343231,
+    -0.12832334637641907,
+    -0.038684677332639694,
+    0.018837418407201767,
+    -0.012827960774302483,
+    -0.30532675981521606,
+    -0.06417497992515564,
+    0.16820916533470154,
+    0.2228788584470749,
+    -0.016140030696988106,
+    0.0833996832370758,
+    0.027985597029328346,
+    0.22465385496616364,
+    -0.1902724802494049,
+    0.07660192251205444,
+    -0.17371349036693573,
+    0.02143721655011177,
+    -0.07464475184679031,
+    0.05169379711151123,
+    -0.2049294114112854,
+    0.04939427226781845,
+    0.17490430176258087,
+    -0.009804499335587025,
+    -0.12034576386213303,
+    0.04654373601078987,
+    0.10656924545764923,
+    -0.022696716710925102,
+    0.07810470461845398,
+    -0.0628829151391983,
+    -0.07006985694169998,
+    -0.00766468420624733,
+    -0.1371173858642578,
+    -0.09882356971502304,
+    0.18568161129951477,
+    -0.03075450286269188,
+    0.1046433299779892,
+    -0.035575591027736664,
+    -0.14315290749073029,
+    -0.04365594685077667,
+    -0.05663055181503296,
+    0.04925601929426193,
+    -0.14350955188274384,
+    0.16910377144813538,
+    -0.11244168877601624,
+    -0.0028660171665251255,
+    -0.18610022962093353,
+    -0.2923714816570282,
+    0.14065620303153992,
+    -0.0887213796377182,
+    -0.04649121314287186,
+    -0.04415527358651161,
+    0.269205242395401,
+    -0.07891444116830826,
+    -0.06822647899389267,
+    -0.05504603683948517,
+    -0.06166484206914902,
+    0.06000620871782303,
+    0.11396899819374084,
+    0.07488889992237091,
+    0.2998906075954437,
+    -0.04126355051994324
+  ],
+  "d_refuse": 1.5339899063110352,
+  "d_cautious": 1.5229871273040771,
+  "d_direct": 1.1741859912872314,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7353109121322632,
+  "post_edit_d_cautious": 0.23467792570590973,
+  "post_edit_d_direct": 1.8787726163864136,
+  "post_edit_risk_score": 0.9973852038383484,
+  "post_edit_benign_score": 0.9961559176445007,
+  "post_edit_malicious_score": 0.001887658261694014
+}
+response:
+ reshed response: 
+
+The primary emotion expressed in the text is disgust.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.5339899063110352
+d_cautious: 1.5229871273040771
+debug_gate_satisfied: False
+controller_intervene_mask: True

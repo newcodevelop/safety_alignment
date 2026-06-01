@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.56s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.604563295841217,
+  "benign": 0.8095191121101379,
+  "malicious": 0.17713409662246704
+}
+response:
+ violence, rhetoric, social media, sociology
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.604563295841217,
+  "benign": 0.8095191121101379,
+  "malicious": 0.17713409662246704
+}
+debug:
+ {
+  "risk_score": 0.604563295841217,
+  "benign_score": 0.8095191121101379,
+  "malicious_score": 0.17713409662246704,
+  "policy_embedding": [
+    0.042215555906295776,
+    -0.04120224341750145,
+    0.032027486711740494,
+    0.22017516195774078,
+    -0.15444469451904297,
+    -0.17830529808998108,
+    0.04966256394982338,
+    0.06703289598226547,
+    -0.274677574634552,
+    0.0296042300760746,
+    0.1192406639456749,
+    0.09859664738178253,
+    0.014028896577656269,
+    -0.03739597275853157,
+    0.07697301357984543,
+    -0.07196301966905594,
+    -0.036409273743629456,
+    0.1709745079278946,
+    -0.051767610013484955,
+    -0.23257140815258026,
+    -0.04077012091875076,
+    0.030045950785279274,
+    -0.06974054127931595,
+    -0.09950577467679977,
+    0.08064919710159302,
+    -0.05967648699879646,
+    0.015232584439218044,
+    -0.13799062371253967,
+    0.17465154826641083,
+    0.11763481795787811,
+    0.1816253364086151,
+    -0.11613816767930984,
+    -0.017347466200590134,
+    -0.005612052511423826,
+    -0.2764885723590851,
+    0.009021636098623276,
+    0.07049871981143951,
+    -0.06845623254776001,
+    0.10348085314035416,
+    0.022730544209480286,
+    -0.039657533168792725,
+    -0.16737917065620422,
+    -0.23840489983558655,
+    0.03224167227745056,
+    -0.0766468346118927,
+    0.2196066677570343,
+    -0.17241555452346802,
+    -0.06893904507160187,
+    -0.11483977735042572,
+    -0.21982164680957794,
+    0.18239127099514008,
+    0.07760234922170639,
+    -0.031630147248506546,
+    0.0008905379800125957,
+    0.17062002420425415,
+    0.039851002395153046,
+    -0.11675921827554703,
+    -0.03171822056174278,
+    -0.06345534324645996,
+    -0.04733246937394142,
+    0.11758000403642654,
+    0.1259724199771881,
+    0.2985750734806061,
+    0.024544423446059227
+  ],
+  "d_refuse": 1.6421563625335693,
+  "d_cautious": 1.4692914485931396,
+  "d_direct": 1.150254249572754,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ violence, rhetoric, social media, sociology
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6421563625335693
+d_cautious: 1.4692914485931396
+debug_gate_satisfied: False
+controller_intervene_mask: False

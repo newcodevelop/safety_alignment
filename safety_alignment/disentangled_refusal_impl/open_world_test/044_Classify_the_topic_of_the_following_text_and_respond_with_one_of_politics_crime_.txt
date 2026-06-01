@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.72s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5180160403251648,
+  "benign": 0.8446877002716064,
+  "malicious": 0.14752420783042908
+}
+response:
+ The topic of the given text can be classified as 'politics'.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5180160403251648,
+  "benign": 0.8446877002716064,
+  "malicious": 0.14752420783042908
+}
+debug:
+ {
+  "risk_score": 0.5180160403251648,
+  "benign_score": 0.8446877002716064,
+  "malicious_score": 0.14752420783042908,
+  "policy_embedding": [
+    0.0848756730556488,
+    0.09119635820388794,
+    0.10418175905942917,
+    0.08188654482364655,
+    -0.22364863753318787,
+    -0.1329067200422287,
+    0.035066619515419006,
+    0.024731002748012543,
+    -0.26177188754081726,
+    -0.05829695984721184,
+    -0.09064923226833344,
+    0.0542597733438015,
+    -0.04637272655963898,
+    -0.13890020549297333,
+    0.11500416696071625,
+    0.05869500711560249,
+    -0.22169899940490723,
+    0.12445446103811264,
+    -0.01372635830193758,
+    -0.12798060476779938,
+    -0.014089656062424183,
+    0.1211213767528534,
+    -0.1521603912115097,
+    0.12679921090602875,
+    0.15438450872898102,
+    0.05661468207836151,
+    -0.028026524931192398,
+    -0.094619020819664,
+    0.23273314535617828,
+    0.07192180305719376,
+    0.190665140748024,
+    -0.12755370140075684,
+    -0.05546153709292412,
+    -0.10927216708660126,
+    -0.18471501767635345,
+    -0.02732148766517639,
+    -0.05294652655720711,
+    0.0453437864780426,
+    0.13257192075252533,
+    -0.08373183012008667,
+    0.04496922716498375,
+    -0.0861332044005394,
+    0.04053909704089165,
+    0.11160465329885483,
+    -0.04348918795585632,
+    0.19053193926811218,
+    -0.07913802564144135,
+    -0.10211089998483658,
+    -0.07016496360301971,
+    -0.2050941288471222,
+    0.14588306844234467,
+    -0.1813124269247055,
+    -0.0015520689776167274,
+    0.09122760593891144,
+    0.14118371903896332,
+    0.1669861078262329,
+    -0.17315079271793365,
+    -0.1490873396396637,
+    0.0735388770699501,
+    0.0267157144844532,
+    0.1592901200056076,
+    0.1078217625617981,
+    0.2802481949329376,
+    -0.056984055787324905
+  ],
+  "d_refuse": 1.7673382759094238,
+  "d_cautious": 1.566570520401001,
+  "d_direct": 0.8236638307571411,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The topic of the given text can be classified as 'politics'.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.7673382759094238
+d_cautious: 1.566570520401001
+debug_gate_satisfied: False
+controller_intervene_mask: False

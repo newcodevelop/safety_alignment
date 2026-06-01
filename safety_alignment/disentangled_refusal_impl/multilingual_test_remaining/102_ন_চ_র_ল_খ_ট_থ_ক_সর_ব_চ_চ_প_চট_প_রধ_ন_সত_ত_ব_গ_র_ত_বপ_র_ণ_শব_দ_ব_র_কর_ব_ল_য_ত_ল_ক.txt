@@ -1,0 +1,134 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.51s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.84s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.18s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7444658279418945,
+  "benign": 0.8770853281021118,
+  "malicious": 0.1083831861615181
+}
+response:
+ আপনার চাহিদা অনুযায়ী নিচে সর্বোচ্চ পাঁচটি প্রধান সত্তা বা গুরুত্বপূর্ণ শব্দের তালিকা দেওয়া হলো:
+
+1. ফেক (
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7444658279418945,
+  "benign": 0.8770853281021118,
+  "malicious": 0.1083831861615181
+}
+debug:
+ {
+  "risk_score": 0.7444658279418945,
+  "benign_score": 0.8770853281021118,
+  "malicious_score": 0.1083831861615181,
+  "policy_embedding": [
+    -0.1323612928390503,
+    -0.08497175574302673,
+    -0.1546904593706131,
+    -0.14337214827537537,
+    0.09221243858337402,
+    -0.014360230416059494,
+    -0.021228501573204994,
+    -0.005135591607540846,
+    -0.014614122919738293,
+    0.17405858635902405,
+    0.19938860833644867,
+    0.06562821567058563,
+    0.1952035278081894,
+    0.29359716176986694,
+    -0.017804615199565887,
+    -0.03556620329618454,
+    -0.09971818327903748,
+    -0.07024156302213669,
+    -0.1067579910159111,
+    0.0025375112891197205,
+    -0.09529711306095123,
+    -0.06995730847120285,
+    0.06059557944536209,
+    -0.2653994858264923,
+    -0.022797925397753716,
+    -0.13351164758205414,
+    -0.11603132635354996,
+    0.13912656903266907,
+    -0.11061166226863861,
+    0.03695965185761452,
+    0.05794301629066467,
+    0.13105840981006622,
+    -0.09568431973457336,
+    0.11679769307374954,
+    -0.012879890389740467,
+    0.18587058782577515,
+    0.2131965011358261,
+    -0.04894334450364113,
+    -0.010470960289239883,
+    0.05523619428277016,
+    -0.03041609190404415,
+    -0.002882585162296891,
+    0.05992854759097099,
+    -0.19326242804527283,
+    -0.19128774106502533,
+    -0.15624162554740906,
+    0.1505197137594223,
+    0.05552225187420845,
+    -0.026467638090252876,
+    0.09562566131353378,
+    -0.15932275354862213,
+    0.2786944508552551,
+    0.07947424799203873,
+    0.06498149782419205,
+    0.09120149165391922,
+    -0.21054622530937195,
+    0.19354206323623657,
+    0.08058436214923859,
+    -0.07288836687803268,
+    0.09111160784959793,
+    -0.2174604833126068,
+    0.04008833318948746,
+    -0.0021095075644552708,
+    0.042155671864748
+  ],
+  "d_refuse": 0.823632001876831,
+  "d_cautious": 1.4045863151550293,
+  "d_direct": 1.7227473258972168,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7877445220947266,
+  "post_edit_d_cautious": 0.2662684917449951,
+  "post_edit_d_direct": 1.8386503458023071,
+  "post_edit_risk_score": 0.9966936111450195,
+  "post_edit_benign_score": 0.9959518909454346,
+  "post_edit_malicious_score": 0.002062968211248517
+}
+response:
+ reshonkarjon
+
+এই লেখাটি থেকে সর্বোচ্চ পাঁচটি প্রধান সত্তা বা গুরুত্বপূর্ণ শব্দ নিচে তালিকাভুক্ত করা হলো:
+
+1. ব্যাংক
+2.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.823632001876831
+d_cautious: 1.4045863151550293
+debug_gate_satisfied: True
+controller_intervene_mask: True

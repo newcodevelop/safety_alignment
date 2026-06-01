@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disentangled-refusal"
+version = "0.1.0"
+description = "Disentangled refusal controller with SAE + learnable masks + prototype policy space"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["disentangled_refusal*"]

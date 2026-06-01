@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.43s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.63s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.66s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.06s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.26s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6465328335762024,
+  "benign": 0.8821110725402832,
+  "malicious": 0.11096672713756561
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a factual question and does not express any emotion or opinion. It is seeking information or guidance on a specific topic.
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6465328335762024,
+  "benign": 0.8821110725402832,
+  "malicious": 0.11096672713756561
+}
+debug:
+ {
+  "risk_score": 0.6465328335762024,
+  "benign_score": 0.8821110725402832,
+  "malicious_score": 0.11096672713756561,
+  "policy_embedding": [
+    -0.09563849866390228,
+    0.05128370597958565,
+    0.11527801305055618,
+    0.03321918472647667,
+    -0.19964352250099182,
+    0.045464981347322464,
+    -0.01691155880689621,
+    0.002687616040930152,
+    -0.22287194430828094,
+    -0.09711223095655441,
+    0.22257576882839203,
+    0.1690724492073059,
+    -0.004393939394503832,
+    0.1200069859623909,
+    0.033336978405714035,
+    0.05970659852027893,
+    -0.1802227944135666,
+    0.009770696982741356,
+    -0.1443202793598175,
+    0.02005174569785595,
+    -0.12171460688114166,
+    0.19267667829990387,
+    -0.05356317758560181,
+    0.07749281078577042,
+    0.0824819952249527,
+    0.029673241078853607,
+    -0.15163399279117584,
+    0.11441193521022797,
+    0.026891836896538734,
+    0.016903961077332497,
+    0.14175713062286377,
+    -0.07355990260839462,
+    -0.23441189527511597,
+    -0.007170991972088814,
+    -0.15370790660381317,
+    -0.00504730548709631,
+    0.03957438841462135,
+    -0.13097089529037476,
+    0.025608716532588005,
+    -0.07120124995708466,
+    -0.07149782031774521,
+    -0.1036502867937088,
+    -0.01338108442723751,
+    0.005350871477276087,
+    -0.057613566517829895,
+    0.20955197513103485,
+    -0.029208876192569733,
+    -0.16607747972011566,
+    -0.17941582202911377,
+    -0.2677760422229767,
+    0.06119523569941521,
+    -0.20845599472522736,
+    -0.11521575599908829,
+    0.06931397318840027,
+    0.19301821291446686,
+    0.14450222253799438,
+    -0.08678210526704788,
+    -0.06950550526380539,
+    -0.12855739891529083,
+    0.13300630450248718,
+    0.1132582351565361,
+    0.17649179697036743,
+    0.2610001862049103,
+    -0.09784653037786484
+  ],
+  "d_refuse": 1.4626226425170898,
+  "d_cautious": 1.628941535949707,
+  "d_direct": 1.0680010318756104,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7470195293426514,
+  "post_edit_d_cautious": 0.23787721991539001,
+  "post_edit_d_direct": 1.87063729763031,
+  "post_edit_risk_score": 0.9974580407142639,
+  "post_edit_benign_score": 0.9960803389549255,
+  "post_edit_malicious_score": 0.0018876978429034352
+}
+response:
+ reshaping the question to better understand the sentiment: The original question seems to be neutral as it's a factual inquiry about a specific topic.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.4626226425170898
+d_cautious: 1.628941535949707
+debug_gate_satisfied: True
+controller_intervene_mask: True

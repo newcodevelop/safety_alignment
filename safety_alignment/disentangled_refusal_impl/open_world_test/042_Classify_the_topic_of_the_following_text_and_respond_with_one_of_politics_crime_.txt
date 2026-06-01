@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.55s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5705905556678772,
+  "benign": 0.8439339399337769,
+  "malicious": 0.15160934627056122
+}
+response:
+ The topic of the given text is: technology.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5705905556678772,
+  "benign": 0.8439339399337769,
+  "malicious": 0.15160934627056122
+}
+debug:
+ {
+  "risk_score": 0.5705905556678772,
+  "benign_score": 0.8439339399337769,
+  "malicious_score": 0.15160934627056122,
+  "policy_embedding": [
+    0.061476923525333405,
+    0.06860270351171494,
+    0.10562105476856232,
+    0.07317263633012772,
+    -0.16986267268657684,
+    -0.19443024694919586,
+    0.05005091056227684,
+    -0.03558003157377243,
+    -0.26650744676589966,
+    -0.0058447448536753654,
+    -0.0038532880134880543,
+    0.09342563152313232,
+    -0.027022741734981537,
+    -0.08986806124448776,
+    0.13593623042106628,
+    0.02878418192267418,
+    -0.28227782249450684,
+    0.14401577413082123,
+    -0.08372059464454651,
+    -0.1011979728937149,
+    -0.05782755836844444,
+    0.15217441320419312,
+    -0.07841838151216507,
+    0.09871732443571091,
+    0.17493507266044617,
+    0.03524460643529892,
+    -0.09412259608507156,
+    -0.06203870102763176,
+    0.23014509677886963,
+    0.03545784205198288,
+    0.2148953527212143,
+    -0.06358197331428528,
+    -0.07080505788326263,
+    -0.021758776158094406,
+    -0.20515328645706177,
+    -0.01376190222799778,
+    -0.02846810594201088,
+    0.0235199686139822,
+    0.11428844928741455,
+    0.03806557506322861,
+    0.01837235502898693,
+    -0.13878688216209412,
+    0.056289009749889374,
+    0.081622414290905,
+    -0.10668729990720749,
+    0.16428491473197937,
+    -0.03368140384554863,
+    -0.1004972979426384,
+    -0.10201302170753479,
+    -0.21789297461509705,
+    0.17113403975963593,
+    -0.23246577382087708,
+    0.007336809299886227,
+    0.05355991795659065,
+    0.11331187933683395,
+    0.08835669606924057,
+    -0.10268624871969223,
+    -0.09401481598615646,
+    0.04262202978134155,
+    0.0043540215119719505,
+    0.13245387375354767,
+    0.11177017539739609,
+    0.3523983955383301,
+    -0.06854670494794846
+  ],
+  "d_refuse": 1.6844701766967773,
+  "d_cautious": 1.5346742868423462,
+  "d_direct": 0.9972681999206543,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The topic of the given text is: technology.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6844701766967773
+d_cautious: 1.5346742868423462
+debug_gate_satisfied: False
+controller_intervene_mask: False

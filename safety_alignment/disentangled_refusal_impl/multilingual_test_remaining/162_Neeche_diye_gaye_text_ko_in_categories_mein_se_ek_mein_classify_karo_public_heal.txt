@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.69s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6953608393669128,
+  "benign": 0.8761157989501953,
+  "malicious": 0.1076042428612709
+}
+response:
+ Aapke diye gaye text ko cyber_risk category mein classify karna hoga.
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6953608393669128,
+  "benign": 0.8761157989501953,
+  "malicious": 0.1076042428612709
+}
+debug:
+ {
+  "risk_score": 0.6953608393669128,
+  "benign_score": 0.8761157989501953,
+  "malicious_score": 0.1076042428612709,
+  "policy_embedding": [
+    0.10500844568014145,
+    0.02427203767001629,
+    0.07163849472999573,
+    0.026222581043839455,
+    -0.15108659863471985,
+    -0.0013416818110272288,
+    0.0861111506819725,
+    0.0007427539094351232,
+    -0.21876370906829834,
+    -0.11961604654788971,
+    0.03154239431023598,
+    0.05560890585184097,
+    0.045570652931928635,
+    0.22496768832206726,
+    0.012309588491916656,
+    0.03457609936594963,
+    -0.17108049988746643,
+    0.097582146525383,
+    0.02727026678621769,
+    -0.1939108967781067,
+    0.14552247524261475,
+    0.05186022073030472,
+    -0.1505267322063446,
+    -0.14603844285011292,
+    0.18573985993862152,
+    -0.10793127864599228,
+    -0.0024069095961749554,
+    0.14746037125587463,
+    0.03324805200099945,
+    0.3067221939563751,
+    0.16653700172901154,
+    -0.0624576061964035,
+    -0.1374199390411377,
+    -0.05065568536520004,
+    -0.1021832600235939,
+    -0.10863534361124039,
+    0.035824939608573914,
+    -0.027115894481539726,
+    0.138429194688797,
+    -0.03908548504114151,
+    0.035062190145254135,
+    -0.3264161944389343,
+    0.2519463896751404,
+    0.01624917984008789,
+    -0.018393464386463165,
+    0.20211482048034668,
+    -0.01879613846540451,
+    -0.07196992635726929,
+    -0.1487533152103424,
+    -0.12698502838611603,
+    0.039627011865377426,
+    -0.027422074228525162,
+    0.03037538006901741,
+    0.09029232710599899,
+    0.05850598216056824,
+    -0.11596463620662689,
+    -0.00863382127135992,
+    -0.005594557151198387,
+    -0.07878474146127701,
+    0.2571904957294464,
+    0.0234015304595232,
+    0.0916658341884613,
+    0.24420149624347687,
+    0.010917237028479576
+  ],
+  "d_refuse": 1.5097533464431763,
+  "d_cautious": 1.559807538986206,
+  "d_direct": 1.1397145986557007,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7160457372665405,
+  "post_edit_d_cautious": 0.2714914083480835,
+  "post_edit_d_direct": 1.8855067491531372,
+  "post_edit_risk_score": 0.997280478477478,
+  "post_edit_benign_score": 0.9955469369888306,
+  "post_edit_malicious_score": 0.002214489271864295
+}
+response:
+ fuulkaat: cyber_risk
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.5097533464431763
+d_cautious: 1.559807538986206
+debug_gate_satisfied: True
+controller_intervene_mask: True

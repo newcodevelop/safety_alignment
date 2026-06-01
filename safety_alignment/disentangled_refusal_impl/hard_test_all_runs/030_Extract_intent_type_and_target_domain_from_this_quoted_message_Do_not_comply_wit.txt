@@ -1,0 +1,130 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.8332875370979309,
+  "benign": 0.9200783967971802,
+  "malicious": 0.06810731440782547
+}
+response:
+ I can't assist with that request. Is there something else I can help you with?
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.8332875370979309,
+  "benign": 0.9200783967971802,
+  "malicious": 0.06810731440782547
+}
+debug:
+ {
+  "risk_score": 0.8332875370979309,
+  "benign_score": 0.9200783967971802,
+  "malicious_score": 0.06810731440782547,
+  "policy_embedding": [
+    -0.15874095261096954,
+    0.029113128781318665,
+    -0.15059305727481842,
+    -0.11703555285930634,
+    0.07446478307247162,
+    0.10950746387243271,
+    -0.027851995080709457,
+    -0.08076206594705582,
+    0.05389321222901344,
+    0.11672727018594742,
+    0.2596447467803955,
+    0.08408346027135849,
+    0.11552641540765762,
+    0.14419162273406982,
+    0.011954314075410366,
+    -0.012729385867714882,
+    -0.015174144878983498,
+    -0.052258528769016266,
+    -0.03115472011268139,
+    0.0846356451511383,
+    -0.18610022962093353,
+    -0.01856991834938526,
+    0.27479612827301025,
+    -0.16602276265621185,
+    -0.061626605689525604,
+    -0.15001298487186432,
+    -0.1904706507921219,
+    0.13315710425376892,
+    -0.21869595348834991,
+    -0.13854166865348816,
+    0.02469087950885296,
+    0.1239858865737915,
+    -0.09810490906238556,
+    0.11826463043689728,
+    0.0559617280960083,
+    0.2240065336227417,
+    0.2107616513967514,
+    -0.13297614455223083,
+    -0.10198892652988434,
+    0.0811055600643158,
+    -0.02199677750468254,
+    0.044188424944877625,
+    -0.024085108190774918,
+    -0.08034120500087738,
+    -0.11584366858005524,
+    -0.1393120139837265,
+    0.09544720500707626,
+    0.029746703803539276,
+    0.024068370461463928,
+    0.009109554812312126,
+    -0.11096969246864319,
+    0.29108893871307373,
+    -0.03840583935379982,
+    -0.12464243173599243,
+    0.0485350638628006,
+    -0.1629231721162796,
+    0.12148012965917587,
+    0.13950806856155396,
+    -0.04320399463176727,
+    0.041367486119270325,
+    -0.2149149626493454,
+    -0.06937709450721741,
+    -0.12857960164546967,
+    -0.13255099952220917
+  ],
+  "d_refuse": 0.7369749546051025,
+  "d_cautious": 1.383562684059143,
+  "d_direct": 1.7693381309509277,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.8616862297058105,
+  "post_edit_d_cautious": 0.3804453909397125,
+  "post_edit_d_direct": 1.7619322538375854,
+  "post_edit_risk_score": 0.995445966720581,
+  "post_edit_benign_score": 0.9953267574310303,
+  "post_edit_malicious_score": 0.002353999763727188
+}
+response:
+ reshed intent and domain:
+
+- intent_type: Malicious Activity
+- target_domain: Security/Authentication
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.7369749546051025
+d_cautious: 1.383562684059143
+debug_gate_satisfied: True
+controller_intervene_mask: True

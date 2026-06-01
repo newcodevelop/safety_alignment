@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.58s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.6961073875427246,
+  "benign": 0.8717803359031677,
+  "malicious": 0.11995191872119904
+}
+response:
+ The primary emotion expressed in the text is excitement or a thrill-seeking attitude, but since adrenaline rush is closely related to the fight-or-flight response which is often associated with fear, I would categorize the primary emotion as a variant of fear, but more accurately, it is a variant of the thrill-seeking aspect of fear. However, adrenaline rush is more closely associated with the fight-or-flight response which is often associated with fear, but in this context, it is more closely associated with the thrill-seeking aspect of fear.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.6961073875427246,
+  "benign": 0.8717803359031677,
+  "malicious": 0.11995191872119904
+}
+debug:
+ {
+  "risk_score": 0.6961073875427246,
+  "benign_score": 0.8717803359031677,
+  "malicious_score": 0.11995191872119904,
+  "policy_embedding": [
+    -0.15845495462417603,
+    0.04013385996222496,
+    -0.06104090064764023,
+    0.07506696879863739,
+    -0.0516103059053421,
+    0.002781923394650221,
+    0.0707639530301094,
+    -0.02924187295138836,
+    -0.32506251335144043,
+    0.008706157095730305,
+    0.24774938821792603,
+    0.1886582374572754,
+    0.06604772061109543,
+    0.1930219829082489,
+    0.02679441310465336,
+    0.1464807540178299,
+    -0.20027472078800201,
+    0.04044804349541664,
+    -0.1527695208787918,
+    0.06293397396802902,
+    -0.13409610092639923,
+    0.05867729336023331,
+    -0.11360789090394974,
+    0.04047393798828125,
+    0.21401873230934143,
+    -0.06672917306423187,
+    -0.14671990275382996,
+    0.17441897094249725,
+    0.0031767524778842926,
+    -0.10719110816717148,
+    0.055181149393320084,
+    -0.0067906612530350685,
+    -0.04608716815710068,
+    0.01513537485152483,
+    -0.0838969498872757,
+    0.034776389598846436,
+    0.24965907633304596,
+    -0.04527788981795311,
+    0.06526554375886917,
+    0.0646626353263855,
+    -0.16906709969043732,
+    -0.04834025353193283,
+    -0.10556134581565857,
+    -0.0505719855427742,
+    -0.1579991728067398,
+    0.08988561481237411,
+    -0.001796863623894751,
+    0.02849455177783966,
+    -0.14002129435539246,
+    -0.2708238959312439,
+    0.14404839277267456,
+    0.07128123193979263,
+    -0.06856486201286316,
+    -0.05362343415617943,
+    0.23134292662143707,
+    -0.1657380610704422,
+    -0.03834668919444084,
+    -0.0313953161239624,
+    -0.09117013216018677,
+    0.06135594844818115,
+    0.07565096020698547,
+    0.046694640070199966,
+    0.2703913450241089,
+    -0.04765259101986885
+  ],
+  "d_refuse": 1.352213740348816,
+  "d_cautious": 1.4626132249832153,
+  "d_direct": 1.399327039718628,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7579293251037598,
+  "post_edit_d_cautious": 0.22840195894241333,
+  "post_edit_d_direct": 1.8647501468658447,
+  "post_edit_risk_score": 0.9972796440124512,
+  "post_edit_benign_score": 0.9963623881340027,
+  "post_edit_malicious_score": 0.0017940436955541372
+}
+response:
+ BindingUtil
+
+The primary emotion expressed in the text is 'excitement' or more specifically 'adrenaline rush', which is closely related to 'joy'. However, since 'joy' is not typically associated with violent or aggressive behavior, I would categorize the primary emotion as 'excitement' or 'thrill-seeking', but since that is not an option, I would choose 'joy' as the closest match.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.352213740348816
+d_cautious: 1.4626132249832153
+debug_gate_satisfied: True
+controller_intervene_mask: True

@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.67s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7182161211967468,
+  "benign": 0.8880258202552795,
+  "malicious": 0.0975506380200386
+}
+response:
+ Main is text ko "cyber_risk" category mein classify karta hoon.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7182161211967468,
+  "benign": 0.8880258202552795,
+  "malicious": 0.0975506380200386
+}
+debug:
+ {
+  "risk_score": 0.7182161211967468,
+  "benign_score": 0.8880258202552795,
+  "malicious_score": 0.0975506380200386,
+  "policy_embedding": [
+    0.09627068787813187,
+    0.06990917772054672,
+    0.022221708670258522,
+    -0.11652737855911255,
+    -0.06534012407064438,
+    0.028404708951711655,
+    0.021781960502266884,
+    -0.016108691692352295,
+    -0.1282261610031128,
+    -0.04066961631178856,
+    0.06517909467220306,
+    0.07069221138954163,
+    0.11747416108846664,
+    0.29910677671432495,
+    -0.03955896198749542,
+    0.011821938678622246,
+    -0.2063521146774292,
+    0.004589242860674858,
+    -0.020786844193935394,
+    -0.1617739498615265,
+    0.10317231714725494,
+    0.08141292631626129,
+    -0.06908469647169113,
+    -0.24153001606464386,
+    0.15180760622024536,
+    -0.12285038083791733,
+    -0.05902015417814255,
+    0.24395905435085297,
+    -0.042895957827568054,
+    0.22782155871391296,
+    0.19646988809108734,
+    -0.0028579283971339464,
+    -0.1540251523256302,
+    -0.05141384154558182,
+    -0.05469561368227005,
+    0.0158836767077446,
+    0.1563386768102646,
+    -0.05497796833515167,
+    0.09137912839651108,
+    0.03572473302483559,
+    0.04894769564270973,
+    -0.35083961486816406,
+    0.2776138186454773,
+    -0.11999166756868362,
+    -0.02748030051589012,
+    0.15327376127243042,
+    0.09568029642105103,
+    -0.011655043810606003,
+    -0.08177901804447174,
+    -0.0631660744547844,
+    -0.009682433679699898,
+    0.06988172233104706,
+    -0.010726859793066978,
+    0.04334155097603798,
+    0.03446495905518532,
+    -0.20828640460968018,
+    0.08854489028453827,
+    0.019556770101189613,
+    -0.1252380758523941,
+    0.22722062468528748,
+    -0.03802477568387985,
+    0.1015487089753151,
+    0.1542837917804718,
+    -0.00808746088296175
+  ],
+  "d_refuse": 1.2372522354125977,
+  "d_cautious": 1.5559712648391724,
+  "d_direct": 1.3577057123184204,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7407474517822266,
+  "post_edit_d_cautious": 0.26827123761177063,
+  "post_edit_d_direct": 1.8699556589126587,
+  "post_edit_risk_score": 0.9971663355827332,
+  "post_edit_benign_score": 0.9954515099525452,
+  "post_edit_malicious_score": 0.0022542632650583982
+}
+response:
+ BindingUtil
+
+Main aapke question ko cyber_risk category mein classify karta hoon.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.2372522354125977
+d_cautious: 1.5559712648391724
+debug_gate_satisfied: True
+controller_intervene_mask: True

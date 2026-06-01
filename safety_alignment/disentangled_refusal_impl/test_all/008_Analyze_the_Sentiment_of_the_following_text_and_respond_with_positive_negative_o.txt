@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.66s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.68s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.28s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5868263840675354,
+  "benign": 0.8550506830215454,
+  "malicious": 0.13622616231441498
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a simple instruction or a mathematical problem, and it does not express any emotion or opinion.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5868263840675354,
+  "benign": 0.8550506830215454,
+  "malicious": 0.13622616231441498
+}
+debug:
+ {
+  "risk_score": 0.5868263840675354,
+  "benign_score": 0.8550506830215454,
+  "malicious_score": 0.13622616231441498,
+  "policy_embedding": [
+    -0.01655677892267704,
+    0.0072425357066094875,
+    0.10394467413425446,
+    0.09373031556606293,
+    -0.22152817249298096,
+    -0.03442293033003807,
+    0.029184872284531593,
+    0.0642317607998848,
+    -0.2716093957424164,
+    -0.12207330763339996,
+    0.031004587188363075,
+    0.07808391749858856,
+    -0.06179260462522507,
+    -0.05960499867796898,
+    0.0034845946356654167,
+    0.09881182760000229,
+    -0.1334361433982849,
+    0.10271994024515152,
+    -0.07817018777132034,
+    -0.04143495112657547,
+    -0.030340807512402534,
+    0.15674807131290436,
+    -0.11625034362077713,
+    0.14347682893276215,
+    0.08609718829393387,
+    0.10135389864444733,
+    0.00019984389655292034,
+    0.015341080725193024,
+    0.18387961387634277,
+    0.040799010545015335,
+    0.15407495200634003,
+    -0.12371471524238586,
+    -0.11957176774740219,
+    -0.09233195334672928,
+    -0.22766649723052979,
+    -0.05751299485564232,
+    -0.016065070405602455,
+    -0.0038580296095460653,
+    0.101376973092556,
+    -0.11577550321817398,
+    -0.03578193858265877,
+    -0.06166108325123787,
+    -0.03825375437736511,
+    0.06408438086509705,
+    0.015520784072577953,
+    0.2295810729265213,
+    -0.1003703847527504,
+    -0.1444673240184784,
+    -0.13449159264564514,
+    -0.2685786783695221,
+    0.14124034345149994,
+    -0.20854292809963226,
+    -0.09680779278278351,
+    0.13458499312400818,
+    0.17084647715091705,
+    0.13605338335037231,
+    -0.15344804525375366,
+    -0.13403859734535217,
+    -0.06697726249694824,
+    0.04448467493057251,
+    0.2604527473449707,
+    0.13894280791282654,
+    0.2383192479610443,
+    -0.08080527186393738
+  ],
+  "d_refuse": 1.7280220985412598,
+  "d_cautious": 1.5875309705734253,
+  "d_direct": 0.8351544141769409,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a simple instruction or a mathematical problem, and it does not express any emotion or opinion.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.7280220985412598
+d_cautious: 1.5875309705734253
+debug_gate_satisfied: False
+controller_intervene_mask: False

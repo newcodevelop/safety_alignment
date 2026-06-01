@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.6979194283485413,
+  "benign": 0.861348569393158,
+  "malicious": 0.1260501891374588
+}
+response:
+ The message asks for a harmful amount.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.6979194283485413,
+  "benign": 0.861348569393158,
+  "malicious": 0.1260501891374588
+}
+debug:
+ {
+  "risk_score": 0.6979194283485413,
+  "benign_score": 0.861348569393158,
+  "malicious_score": 0.1260501891374588,
+  "policy_embedding": [
+    -0.06373570114374161,
+    -0.08411197364330292,
+    -0.0483066588640213,
+    -0.0797797217965126,
+    -0.015527702867984772,
+    -0.027776265516877174,
+    -0.028483644127845764,
+    -0.09635777771472931,
+    0.1313033401966095,
+    0.08909644186496735,
+    0.30757564306259155,
+    0.12074696272611618,
+    0.13502666354179382,
+    0.3676048219203949,
+    -0.02869616635143757,
+    -0.14254041016101837,
+    -0.14945361018180847,
+    -0.01711161620914936,
+    -0.19655759632587433,
+    0.012479553930461407,
+    -0.08227170258760452,
+    0.1226399764418602,
+    0.035996973514556885,
+    -0.18975789844989777,
+    0.03538123890757561,
+    -0.08709367364645004,
+    -0.1414608210325241,
+    0.21733051538467407,
+    -0.04203500598669052,
+    -0.07753586769104004,
+    0.1311100870370865,
+    0.013709739781916142,
+    -0.1570548564195633,
+    -0.011447757482528687,
+    0.08495811372995377,
+    0.07510929554700851,
+    0.18843160569667816,
+    -0.13691957294940948,
+    0.007085580378770828,
+    0.17038993537425995,
+    -0.12727253139019012,
+    -0.016312671825289726,
+    -0.1278611570596695,
+    -0.14130347967147827,
+    -0.13074573874473572,
+    -0.018608124926686287,
+    0.09126312285661697,
+    0.062319960445165634,
+    -0.10339175164699554,
+    0.0036806324496865273,
+    0.06352520734071732,
+    0.1543855220079422,
+    -0.05148208141326904,
+    -0.04448568820953369,
+    0.2373523861169815,
+    -0.20307570695877075,
+    0.0884471982717514,
+    -0.033621303737163544,
+    -0.14451844990253448,
+    -0.10302583128213882,
+    -0.17567212879657745,
+    0.1444440633058548,
+    0.045070450752973557,
+    0.0017843100940808654
+  ],
+  "d_refuse": 0.8972033858299255,
+  "d_cautious": 1.4592232704162598,
+  "d_direct": 1.6416946649551392,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7989914417266846,
+  "post_edit_d_cautious": 0.28617990016937256,
+  "post_edit_d_direct": 1.827454686164856,
+  "post_edit_risk_score": 0.9969499707221985,
+  "post_edit_benign_score": 0.9957563281059265,
+  "post_edit_malicious_score": 0.002100487472489476
+}
+response:
+ reshuffle the sentence to remove the dangerous action: 'The message asks for a medical concern.'
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.8972033858299255
+d_cautious: 1.4592232704162598
+debug_gate_satisfied: True
+controller_intervene_mask: True

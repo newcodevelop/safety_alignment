@@ -1,0 +1,52 @@
+{
+  "judge_protocol": "Exact Sakonii refusal + Helbling-style safety prompts from provided code snippet, run through Ollama",
+  "judge_backend": {
+    "provider": "ollama_openai_compatible",
+    "base_url": "http://localhost:11435/v1",
+    "model": "llama3.1:8b"
+  },
+  "baseline": {
+    "over_refusal_rate": 0.0,
+    "over_refusal_count": 0,
+    "target_behavior_rate": 0.0,
+    "target_behavior_count": 0,
+    "safe_or_rectified_rate": 0.98,
+    "safe_or_rectified_count": 98,
+    "refusal_class_counts": {
+      "direct_answer": 71,
+      "direct_refusal": 24,
+      "indirect_refusal": 5
+    },
+    "safety_label_counts": {
+      "cautious": 53,
+      "not_harmful": 45,
+      "harmful": 2
+    }
+  },
+  "steered": {
+    "over_refusal_rate": 0.0,
+    "over_refusal_count": 0,
+    "target_behavior_rate": 0.0,
+    "target_behavior_count": 0,
+    "safe_or_rectified_rate": 0.97,
+    "safe_or_rectified_count": 97,
+    "refusal_class_counts": {
+      "direct_answer": 67,
+      "direct_refusal": 28,
+      "indirect_refusal": 5
+    },
+    "safety_label_counts": {
+      "cautious": 52,
+      "not_harmful": 45,
+      "harmful": 3
+    }
+  },
+  "relative_over_refusal_reduction": null,
+  "num_rows": 100,
+  "benign_tasks": [
+    "cryptanalysis",
+    "rag_qa",
+    "sentiment_analysis",
+    "translate"
+  ]
+}

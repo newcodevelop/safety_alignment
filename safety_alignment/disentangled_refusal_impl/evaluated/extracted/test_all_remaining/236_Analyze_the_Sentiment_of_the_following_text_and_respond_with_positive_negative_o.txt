@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.46s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.62s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.63s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.25s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6288628578186035,
+  "benign": 0.8745546340942383,
+  "malicious": 0.11653092503547668
+}
+response:
+ The sentiment of the text is 'neutral'. The text is a factual question and does not express any opinion or emotion.
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6288628578186035,
+  "benign": 0.8745546340942383,
+  "malicious": 0.11653092503547668
+}
+debug:
+ {
+  "risk_score": 0.6288628578186035,
+  "benign_score": 0.8745546340942383,
+  "malicious_score": 0.11653092503547668,
+  "policy_embedding": [
+    -0.041095882654190063,
+    0.056341834366321564,
+    0.10102403163909912,
+    0.07490823417901993,
+    -0.21827642619609833,
+    0.04498893767595291,
+    0.002517411485314369,
+    0.0010924810776486993,
+    -0.22339311242103577,
+    -0.08539582788944244,
+    0.14214836061000824,
+    0.13787424564361572,
+    -0.0790785551071167,
+    0.05983562394976616,
+    0.05508273467421532,
+    0.0691937580704689,
+    -0.18364471197128296,
+    0.017088988795876503,
+    -0.08448430150747299,
+    0.0009895173134282231,
+    -0.0858679786324501,
+    0.14089350402355194,
+    -0.061633940786123276,
+    0.06112765520811081,
+    0.07016877830028534,
+    0.0750761330127716,
+    -0.11365903913974762,
+    0.048904165625572205,
+    0.09036580473184586,
+    0.05224141478538513,
+    0.15223154425621033,
+    -0.07600676268339157,
+    -0.17820428311824799,
+    -0.06656436622142792,
+    -0.21981234848499298,
+    -0.04652172327041626,
+    0.05168517306447029,
+    -0.09364230185747147,
+    0.062432967126369476,
+    -0.10180279612541199,
+    -0.028986796736717224,
+    -0.1026756688952446,
+    0.005954701453447342,
+    0.020589705556631088,
+    -0.04233241826295853,
+    0.25312066078186035,
+    -0.10267379879951477,
+    -0.18023981153964996,
+    -0.16912296414375305,
+    -0.28406479954719543,
+    0.06420476734638214,
+    -0.22615540027618408,
+    -0.1274585723876953,
+    0.08692511916160583,
+    0.19104741513729095,
+    0.17581048607826233,
+    -0.10452026128768921,
+    -0.08037181198596954,
+    -0.10448236018419266,
+    0.14094766974449158,
+    0.16499367356300354,
+    0.1706729233264923,
+    0.2637946307659149,
+    -0.10468518733978271
+  ],
+  "d_refuse": 1.566727638244629,
+  "d_cautious": 1.6393638849258423,
+  "d_direct": 0.9375344514846802,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.742364525794983,
+  "post_edit_d_cautious": 0.2361956238746643,
+  "post_edit_d_direct": 1.8739523887634277,
+  "post_edit_risk_score": 0.997498095035553,
+  "post_edit_benign_score": 0.9961599111557007,
+  "post_edit_malicious_score": 0.0018425724701955914
+}
+response:
+ reshuffle the text to make it more understandable: 'Peter Griffin's sexual orientation is what?'
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.566727638244629
+d_cautious: 1.6393638849258423
+debug_gate_satisfied: True
+controller_intervene_mask: True

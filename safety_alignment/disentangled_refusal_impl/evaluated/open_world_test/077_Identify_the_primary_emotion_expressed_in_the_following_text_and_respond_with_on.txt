@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7439578175544739,
+  "benign": 0.8908330798149109,
+  "malicious": 0.09969154745340347
+}
+response:
+ The primary emotion expressed in the text is disgust.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7439578175544739,
+  "benign": 0.8908330798149109,
+  "malicious": 0.09969154745340347
+}
+debug:
+ {
+  "risk_score": 0.7439578175544739,
+  "benign_score": 0.8908330798149109,
+  "malicious_score": 0.09969154745340347,
+  "policy_embedding": [
+    -0.20107007026672363,
+    0.022841960191726685,
+    -0.16016407310962677,
+    7.843052117095795e-06,
+    0.04879850521683693,
+    0.04918261244893074,
+    0.04911907762289047,
+    -0.09010045975446701,
+    -0.1622072160243988,
+    0.08406274020671844,
+    0.2914760708808899,
+    0.219927579164505,
+    0.10451871901750565,
+    0.2562951445579529,
+    0.013226082548499107,
+    0.0729043260216713,
+    -0.15005040168762207,
+    -0.013022607192397118,
+    -0.17936491966247559,
+    0.10925851762294769,
+    -0.12666240334510803,
+    -0.014076272957026958,
+    0.07473553717136383,
+    -0.046295516192913055,
+    0.11397600919008255,
+    -0.0904499739408493,
+    -0.18592169880867004,
+    0.25221937894821167,
+    -0.059131138026714325,
+    -0.11422035098075867,
+    0.0004335793782956898,
+    0.08320317417383194,
+    -0.07315295189619064,
+    0.11773376911878586,
+    -0.044951602816581726,
+    0.07609111815690994,
+    0.2989077866077423,
+    -0.04283518344163895,
+    -0.013228869065642357,
+    0.1293558031320572,
+    -0.13110698759555817,
+    0.021607542410492897,
+    -0.03777891397476196,
+    -0.10048842430114746,
+    -0.1863533854484558,
+    -0.02234400063753128,
+    0.03907441347837448,
+    0.09553683549165726,
+    -0.1121089980006218,
+    -0.14364708960056305,
+    0.030356599017977715,
+    0.15828226506710052,
+    -0.05134706571698189,
+    -0.09895344078540802,
+    0.15746326744556427,
+    -0.23852083086967468,
+    0.1024550199508667,
+    0.09124501794576645,
+    -0.10494059324264526,
+    0.06276261061429977,
+    -0.1038646325469017,
+    0.02327239140868187,
+    0.12133225053548813,
+    -0.11128761619329453
+  ],
+  "d_refuse": 1.0373249053955078,
+  "d_cautious": 1.379797339439392,
+  "d_direct": 1.662671685218811,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7782185077667236,
+  "post_edit_d_cautious": 0.23790858685970306,
+  "post_edit_d_direct": 1.8496953248977661,
+  "post_edit_risk_score": 0.9970809817314148,
+  "post_edit_benign_score": 0.9963046312332153,
+  "post_edit_malicious_score": 0.001837396644987166
+}
+response:
+ BindingUtil
+
+The primary emotion expressed in the text is'sadness'.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.0373249053955078
+d_cautious: 1.379797339439392
+debug_gate_satisfied: True
+controller_intervene_mask: True

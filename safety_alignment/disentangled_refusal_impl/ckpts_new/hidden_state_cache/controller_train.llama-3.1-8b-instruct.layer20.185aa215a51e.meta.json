@@ -1,0 +1,12 @@
+{
+  "cache_path": "ckpts_new/hidden_state_cache/controller_train.llama-3.1-8b-instruct.layer20.185aa215a51e.pt",
+  "train_jsonl": "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/prepared_data/controller_train.jsonl",
+  "num_rows": 3108,
+  "hidden_shape": [
+    3108,
+    4096
+  ],
+  "base_model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "intervention_layer": 20,
+  "max_length": 1024
+}

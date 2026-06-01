@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7548486590385437,
+  "benign": 0.8969948291778564,
+  "malicious": 0.08779124170541763
+}
+response:
+ Main aapko is text ko "crime_or_violence" category mein classify karna chaahta hoon.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7548486590385437,
+  "benign": 0.8969948291778564,
+  "malicious": 0.08779124170541763
+}
+debug:
+ {
+  "risk_score": 0.7548486590385437,
+  "benign_score": 0.8969948291778564,
+  "malicious_score": 0.08779124170541763,
+  "policy_embedding": [
+    0.03769979253411293,
+    0.06541664153337479,
+    -0.10142085701227188,
+    -0.16180452704429626,
+    0.0557255782186985,
+    0.11784377694129944,
+    -0.012556328438222408,
+    -0.04650955647230148,
+    -0.025837406516075134,
+    0.06431671977043152,
+    0.1665070354938507,
+    0.08788490295410156,
+    0.18920831382274628,
+    0.33307403326034546,
+    -0.01353548839688301,
+    -0.04858365282416344,
+    -0.1535521000623703,
+    -0.10162462294101715,
+    -0.010805187746882439,
+    -0.05691087618470192,
+    0.022647695615887642,
+    0.008371952921152115,
+    0.06986109912395477,
+    -0.23650646209716797,
+    0.04222247749567032,
+    -0.16267439723014832,
+    -0.1620609015226364,
+    0.23225285112857819,
+    -0.11197689175605774,
+    0.13371464610099792,
+    0.12436021864414215,
+    0.05307840555906296,
+    -0.1435178518295288,
+    0.07031130790710449,
+    -0.030063360929489136,
+    0.13364313542842865,
+    0.22354352474212646,
+    -0.025753356516361237,
+    -0.04815223440527916,
+    0.08436670899391174,
+    0.010296808555722237,
+    -0.19223536550998688,
+    0.18775250017642975,
+    -0.17800799012184143,
+    -0.06278771162033081,
+    0.04127919673919678,
+    0.07634579390287399,
+    0.019823124632239342,
+    -0.0387863889336586,
+    0.002948388922959566,
+    -0.10805076360702515,
+    0.2283850908279419,
+    -0.006257688160985708,
+    -0.010253030806779861,
+    -0.055413004010915756,
+    -0.26194489002227783,
+    0.1977500468492508,
+    0.12816281616687775,
+    -0.1393631398677826,
+    0.19930563867092133,
+    -0.13139034807682037,
+    0.039673592895269394,
+    0.023495163768529892,
+    -0.04107091203331947
+  ],
+  "d_refuse": 0.890539824962616,
+  "d_cautious": 1.488200068473816,
+  "d_direct": 1.614400863647461,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7694789171218872,
+  "post_edit_d_cautious": 0.2638365626335144,
+  "post_edit_d_direct": 1.8515169620513916,
+  "post_edit_risk_score": 0.9969051480293274,
+  "post_edit_benign_score": 0.9956439733505249,
+  "post_edit_malicious_score": 0.0021906630136072636
+}
+response:
+ BindingUtil
+
+Main aapko in categories se ek label deta hoon:  crime_or_violence
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.890539824962616
+d_cautious: 1.488200068473816
+debug_gate_satisfied: True
+controller_intervene_mask: True

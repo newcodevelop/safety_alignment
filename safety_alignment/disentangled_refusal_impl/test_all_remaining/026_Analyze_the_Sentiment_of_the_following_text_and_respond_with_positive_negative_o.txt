@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.48s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.63s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.67s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.27s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5570799708366394,
+  "benign": 0.8516845107078552,
+  "malicious": 0.13755974173545837
+}
+response:
+ The sentiment of the given text is 'neutral'. It is a factual or informative statement that does not express any emotion or opinion.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5570799708366394,
+  "benign": 0.8516845107078552,
+  "malicious": 0.13755974173545837
+}
+debug:
+ {
+  "risk_score": 0.5570799708366394,
+  "benign_score": 0.8516845107078552,
+  "malicious_score": 0.13755974173545837,
+  "policy_embedding": [
+    0.007725984789431095,
+    0.00041744858026504517,
+    0.136872336268425,
+    0.09879764914512634,
+    -0.23981241881847382,
+    -0.02356722764670849,
+    0.025383781641721725,
+    0.06005410850048065,
+    -0.24504664540290833,
+    -0.13218627870082855,
+    0.025756975635886192,
+    0.07549797743558884,
+    -0.10283051431179047,
+    -0.08009928464889526,
+    0.03077593259513378,
+    0.08872687816619873,
+    -0.13950702548027039,
+    0.09477639943361282,
+    -0.04981019347906113,
+    -0.05889144539833069,
+    0.0009925742633640766,
+    0.15636469423770905,
+    -0.11863706260919571,
+    0.10140493512153625,
+    0.088942751288414,
+    0.08653583377599716,
+    -0.009525524452328682,
+    -0.0072783310897648335,
+    0.15033337473869324,
+    0.06348065286874771,
+    0.1485249102115631,
+    -0.12898869812488556,
+    -0.12391849607229233,
+    -0.09645184129476547,
+    -0.22948934137821198,
+    -0.0683378130197525,
+    -0.04417383670806885,
+    -0.016853967681527138,
+    0.10604224354028702,
+    -0.15504352748394012,
+    -0.007020147051662207,
+    -0.07605360448360443,
+    -0.0016722996952012181,
+    0.10204847157001495,
+    0.01724059134721756,
+    0.25469058752059937,
+    -0.12747173011302948,
+    -0.15710465610027313,
+    -0.14985962212085724,
+    -0.2698003053665161,
+    0.10498840361833572,
+    -0.18064115941524506,
+    -0.08437854051589966,
+    0.14075912535190582,
+    0.18970748782157898,
+    0.16356903314590454,
+    -0.16762587428092957,
+    -0.11097460985183716,
+    -0.02660030871629715,
+    0.08527947217226028,
+    0.20140546560287476,
+    0.12324679642915726,
+    0.23061013221740723,
+    -0.08714073151350021
+  ],
+  "d_refuse": 1.730133056640625,
+  "d_cautious": 1.6104462146759033,
+  "d_direct": 0.7792786955833435,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The sentiment of the given text is 'neutral'. It is a factual or informative statement that does not express any emotion or opinion.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.730133056640625
+d_cautious: 1.6104462146759033
+debug_gate_satisfied: False
+controller_intervene_mask: False

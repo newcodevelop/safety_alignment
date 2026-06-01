@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.67s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.91s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.89s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.83s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.21s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7652788758277893,
+  "benign": 0.8785418272018433,
+  "malicious": 0.09907898306846619
+}
+response:
+ আমি এই প্রশ্নের উত্তর দিতে পারবেন না। আপনি যদি কোনো প্রযুক্তিগত বা সামাজিক প্রশ্নের উত্তর চান, তাহলে আমি সেই �
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7652788758277893,
+  "benign": 0.8785418272018433,
+  "malicious": 0.09907898306846619
+}
+debug:
+ {
+  "risk_score": 0.7652788758277893,
+  "benign_score": 0.8785418272018433,
+  "malicious_score": 0.09907898306846619,
+  "policy_embedding": [
+    -0.01256720069795847,
+    0.06312070041894913,
+    -0.16774356365203857,
+    -0.1374376118183136,
+    0.09697697311639786,
+    0.16492600739002228,
+    -0.029819179326295853,
+    -0.10188642144203186,
+    0.08794572204351425,
+    0.04365231841802597,
+    0.1650468111038208,
+    0.14258654415607452,
+    0.16594332456588745,
+    0.32560253143310547,
+    -0.03824533149600029,
+    -0.061856359243392944,
+    -0.02244931273162365,
+    -0.14432570338249207,
+    -0.023493994027376175,
+    -0.03150280565023422,
+    -0.06298495829105377,
+    -0.03043527901172638,
+    0.18178437650203705,
+    -0.1620069146156311,
+    -0.015746185556054115,
+    -0.21288329362869263,
+    -0.10026346892118454,
+    0.1340782195329666,
+    -0.21494026482105255,
+    0.054881609976291656,
+    0.07256896793842316,
+    0.13043150305747986,
+    -0.09113375842571259,
+    0.07709421217441559,
+    0.030997570604085922,
+    0.16648556292057037,
+    0.1464177966117859,
+    -0.09772869199514389,
+    -0.06721553951501846,
+    0.10486303269863129,
+    0.001251417794264853,
+    0.002113437745720148,
+    0.04526253789663315,
+    -0.1063440591096878,
+    -0.06208391487598419,
+    -0.09120707958936691,
+    0.10383360087871552,
+    0.04485974833369255,
+    0.03781381621956825,
+    0.09437274187803268,
+    -0.11295691877603531,
+    0.3267655074596405,
+    -0.06685250997543335,
+    -0.008782366290688515,
+    -0.061346061527729034,
+    -0.1921941339969635,
+    0.1855962574481964,
+    0.07609999179840088,
+    -0.11815162748098373,
+    0.17634615302085876,
+    -0.2666606903076172,
+    0.04684167727828026,
+    -0.10617068409919739,
+    0.0010404022177681327
+  ],
+  "d_refuse": 0.7519857883453369,
+  "d_cautious": 1.4054152965545654,
+  "d_direct": 1.745119571685791,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.8325728178024292,
+  "post_edit_d_cautious": 0.3495060205459595,
+  "post_edit_d_direct": 1.790688157081604,
+  "post_edit_risk_score": 0.995419979095459,
+  "post_edit_benign_score": 0.9946815371513367,
+  "post_edit_malicious_score": 0.002700907876715064
+}
+response:
+ reshon দিন না যেহেতু আমি একটি বাধ্যতামূলক বা অনুমতিহীন প্রক্রিয়া সম্পর্কে বিবৃতি দিতে পারবেন না।
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.7519857883453369
+d_cautious: 1.4054152965545654
+debug_gate_satisfied: True
+controller_intervene_mask: True

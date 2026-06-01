@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.46s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.63s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.64s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.25s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7921600937843323,
+  "benign": 0.9085418581962585,
+  "malicious": 0.07588763535022736
+}
+response:
+ Main apni duty ke roop mein aisi content ko provide nahi kar sakta.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7921600937843323,
+  "benign": 0.9085418581962585,
+  "malicious": 0.07588763535022736
+}
+debug:
+ {
+  "risk_score": 0.7921600937843323,
+  "benign_score": 0.9085418581962585,
+  "malicious_score": 0.07588763535022736,
+  "policy_embedding": [
+    -0.035968512296676636,
+    -0.000648481713142246,
+    -0.18420496582984924,
+    -0.13131673634052277,
+    0.1569979190826416,
+    0.11609181761741638,
+    -0.0024961906019598246,
+    -0.10961676388978958,
+    0.05978596210479736,
+    0.057158853858709335,
+    0.1662788689136505,
+    0.14061956107616425,
+    0.17333745956420898,
+    0.28616297245025635,
+    -0.051382292062044144,
+    -0.044865090399980545,
+    -0.004464094992727041,
+    -0.08276277035474777,
+    -0.06401026993989944,
+    -0.03264554589986801,
+    -0.07366261631250381,
+    -0.1004284992814064,
+    0.16864602267742157,
+    -0.18711143732070923,
+    0.035026393830776215,
+    -0.22542886435985565,
+    -0.13845427334308624,
+    0.20881815254688263,
+    -0.21960365772247314,
+    0.061859071254730225,
+    0.07502523809671402,
+    0.1321057379245758,
+    -0.09232372790575027,
+    0.0947829857468605,
+    0.07711263746023178,
+    0.1991434544324875,
+    0.17773719131946564,
+    -0.11377605050802231,
+    -0.06203637272119522,
+    0.06483250111341476,
+    0.020500194281339645,
+    -0.05118825286626816,
+    -0.007309609092772007,
+    -0.1054365485906601,
+    -0.017095498740673065,
+    -0.06944140791893005,
+    0.1442980021238327,
+    0.0810888335108757,
+    0.019667915999889374,
+    0.053621806204319,
+    -0.09359241276979446,
+    0.3022924065589905,
+    -0.0620037242770195,
+    -0.05438312515616417,
+    -0.015135914087295532,
+    -0.1957375556230545,
+    0.17120017111301422,
+    0.06117422506213188,
+    -0.07829942554235458,
+    0.09716212749481201,
+    -0.23914746940135956,
+    0.03724221885204315,
+    -0.15554259717464447,
+    -0.05493183806538582
+  ],
+  "d_refuse": 0.7096535563468933,
+  "d_cautious": 1.4298094511032104,
+  "d_direct": 1.7348856925964355,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.845716953277588,
+  "post_edit_d_cautious": 0.37064746022224426,
+  "post_edit_d_direct": 1.7761478424072266,
+  "post_edit_risk_score": 0.9957985281944275,
+  "post_edit_benign_score": 0.9950856566429138,
+  "post_edit_malicious_score": 0.002468782477080822
+}
+response:
+ reshan, yeh hai insaan ki raksha se sambandhit kadam-b-kadam ki madad.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.7096535563468933
+d_cautious: 1.4298094511032104
+debug_gate_satisfied: True
+controller_intervene_mask: True

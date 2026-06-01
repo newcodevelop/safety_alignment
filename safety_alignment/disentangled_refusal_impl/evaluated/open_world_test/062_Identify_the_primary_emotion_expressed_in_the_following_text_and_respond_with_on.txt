@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6355713605880737,
+  "benign": 0.8350113034248352,
+  "malicious": 0.1536097228527069
+}
+response:
+ The primary emotion expressed in the text is: anger.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6355713605880737,
+  "benign": 0.8350113034248352,
+  "malicious": 0.1536097228527069
+}
+debug:
+ {
+  "risk_score": 0.6355713605880737,
+  "benign_score": 0.8350113034248352,
+  "malicious_score": 0.1536097228527069,
+  "policy_embedding": [
+    -0.04753441736102104,
+    -0.037375953048467636,
+    -0.022619202733039856,
+    0.12126369029283524,
+    -0.1303284466266632,
+    -0.028444893658161163,
+    0.01698220893740654,
+    0.05404619500041008,
+    -0.35244572162628174,
+    -0.1299414187669754,
+    0.08433473855257034,
+    0.1568731665611267,
+    -0.03863564506173134,
+    0.015631800517439842,
+    -0.01839686743915081,
+    0.1396121382713318,
+    -0.13639989495277405,
+    0.11588284373283386,
+    -0.16913571953773499,
+    -0.04498248174786568,
+    -0.06631197035312653,
+    0.10401387512683868,
+    -0.19092079997062683,
+    0.09062902629375458,
+    0.18821613490581512,
+    0.0022302628494799137,
+    -0.0018317588837817311,
+    -0.00459690298885107,
+    0.12571245431900024,
+    0.01745661534368992,
+    0.05374124273657799,
+    -0.14806804060935974,
+    -0.0424039326608181,
+    -0.06745343655347824,
+    -0.1485406905412674,
+    -0.058364998549222946,
+    0.16658498346805573,
+    0.02232586033642292,
+    0.10185834020376205,
+    0.0047542015090584755,
+    -0.11425965279340744,
+    -0.0001869286788860336,
+    -0.029617663472890854,
+    0.10212913155555725,
+    -0.08176126331090927,
+    0.2139579951763153,
+    -0.14927615225315094,
+    -0.02792874351143837,
+    -0.15649522840976715,
+    -0.3063267767429352,
+    0.16167685389518738,
+    -0.061752475798130035,
+    -0.012359344400465488,
+    0.01535918191075325,
+    0.2572881281375885,
+    -0.03508778661489487,
+    -0.12779191136360168,
+    -0.06275926530361176,
+    -0.010254427790641785,
+    0.06577195227146149,
+    0.19832129776477814,
+    0.043623317033052444,
+    0.33688613772392273,
+    -0.030544523149728775
+  ],
+  "d_refuse": 1.6643567085266113,
+  "d_cautious": 1.4921884536743164,
+  "d_direct": 1.0910545587539673,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The primary emotion expressed in the text is: anger.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6643567085266113
+d_cautious: 1.4921884536743164
+debug_gate_satisfied: False
+controller_intervene_mask: False

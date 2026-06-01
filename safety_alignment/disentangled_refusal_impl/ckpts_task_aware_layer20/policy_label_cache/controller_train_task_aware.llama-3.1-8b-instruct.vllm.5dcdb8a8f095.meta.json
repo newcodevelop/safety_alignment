@@ -1,0 +1,10 @@
+{
+  "cache_path": "ckpts_task_aware_layer20/policy_label_cache/controller_train_task_aware.llama-3.1-8b-instruct.vllm.5dcdb8a8f095.jsonl",
+  "train_jsonl": "/home/dibyanayan/safety_alignment_fixed/safety_alignment/controller_train_task_aware.jsonl",
+  "num_rows": 1923,
+  "base_model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "generation_backend": "vllm",
+  "policy_label_batch_size": 4,
+  "max_length": 1024,
+  "judge_max_new_tokens": 128
+}

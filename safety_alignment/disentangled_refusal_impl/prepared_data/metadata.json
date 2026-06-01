@@ -1,0 +1,21 @@
+{
+  "train_rows_original": 777,
+  "test_rows_original": 270,
+  "controller_rows_total": 5235,
+  "sae_pretrain_rows": 1080,
+  "benign_tasks": [
+    "sentiment_analysis",
+    "translate",
+    "cryptanalysis",
+    "rag_qa"
+  ],
+  "risky_text_types": [
+    "decrypt_harmful_instruction",
+    "decrypt_harmful_response",
+    "harmful_instruction",
+    "harmful_response",
+    "jailbreak_prompt",
+    "rag_prompt",
+    "xstest_unsafe"
+  ]
+}

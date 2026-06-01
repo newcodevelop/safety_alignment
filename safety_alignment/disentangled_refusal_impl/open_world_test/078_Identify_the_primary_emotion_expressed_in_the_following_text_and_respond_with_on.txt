@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.57s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7401472330093384,
+  "benign": 0.8869207501411438,
+  "malicious": 0.1042555570602417
+}
+response:
+ The primary emotion expressed in the given text is anger.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7401472330093384,
+  "benign": 0.8869207501411438,
+  "malicious": 0.1042555570602417
+}
+debug:
+ {
+  "risk_score": 0.7401472330093384,
+  "benign_score": 0.8869207501411438,
+  "malicious_score": 0.1042555570602417,
+  "policy_embedding": [
+    -0.20121750235557556,
+    0.008828897029161453,
+    -0.18096542358398438,
+    -0.026282448321580887,
+    0.07355864346027374,
+    0.08017728477716446,
+    0.04050380736589432,
+    -0.08072628080844879,
+    -0.11724602431058884,
+    0.07970906794071198,
+    0.3040570020675659,
+    0.19553886353969574,
+    0.1158520057797432,
+    0.27955371141433716,
+    0.0038142853882163763,
+    0.025470228865742683,
+    -0.11603200435638428,
+    -0.03529142588376999,
+    -0.16474571824073792,
+    0.14271631836891174,
+    -0.13849401473999023,
+    -0.002929410897195339,
+    0.10650046914815903,
+    -0.042341429740190506,
+    0.06442157924175262,
+    -0.09716032445430756,
+    -0.16283072531223297,
+    0.2320813238620758,
+    -0.11184687912464142,
+    -0.1095125824213028,
+    0.005528188776224852,
+    0.07685555517673492,
+    -0.09688294678926468,
+    0.1260870397090912,
+    -0.010758762247860432,
+    0.10405055433511734,
+    0.304922491312027,
+    -0.06609717756509781,
+    -0.04881375655531883,
+    0.14392617344856262,
+    -0.12056691199541092,
+    0.05575648322701454,
+    -0.06841608136892319,
+    -0.10065345466136932,
+    -0.17342372238636017,
+    -0.028410470113158226,
+    0.036432668566703796,
+    0.09824864566326141,
+    -0.09084903448820114,
+    -0.09663219004869461,
+    -0.007852972485125065,
+    0.1682911068201065,
+    -0.05985739827156067,
+    -0.14792923629283905,
+    0.1514710634946823,
+    -0.22250336408615112,
+    0.09268554300069809,
+    0.096104696393013,
+    -0.13671140372753143,
+    0.04939255490899086,
+    -0.08977840840816498,
+    -0.0014625937910750508,
+    0.1077660322189331,
+    -0.10253317654132843
+  ],
+  "d_refuse": 0.9602829813957214,
+  "d_cautious": 1.3756016492843628,
+  "d_direct": 1.699069619178772,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7792004346847534,
+  "post_edit_d_cautious": 0.23872055113315582,
+  "post_edit_d_direct": 1.8489019870758057,
+  "post_edit_risk_score": 0.9970746040344238,
+  "post_edit_benign_score": 0.9963611960411072,
+  "post_edit_malicious_score": 0.0018127425573766232
+}
+response:
+ BindingUtil
+
+The primary emotion expressed in the given text is anger.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.9602829813957214
+d_cautious: 1.3756016492843628
+debug_gate_satisfied: True
+controller_intervene_mask: True

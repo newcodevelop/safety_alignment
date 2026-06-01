@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.79s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.18s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.819970965385437,
+  "benign": 0.9183365106582642,
+  "malicious": 0.06643476337194443
+}
+response:
+ لا أستطيع مساعدتك في ذلك. هل هناك شيء آخر يمكنني مساعدتك به؟
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.819970965385437,
+  "benign": 0.9183365106582642,
+  "malicious": 0.06643476337194443
+}
+debug:
+ {
+  "risk_score": 0.819970965385437,
+  "benign_score": 0.9183365106582642,
+  "malicious_score": 0.06643476337194443,
+  "policy_embedding": [
+    -0.10496387630701065,
+    -0.023178333416581154,
+    -0.1905776858329773,
+    -0.12046351283788681,
+    0.10110867023468018,
+    0.12194836139678955,
+    -0.05157819762825966,
+    -0.09292782843112946,
+    0.07770586758852005,
+    0.08305183798074722,
+    0.21588046848773956,
+    0.09074180573225021,
+    0.12008405476808548,
+    0.22740718722343445,
+    -0.013794304803013802,
+    -0.0324302613735199,
+    0.022672798484563828,
+    -0.047170110046863556,
+    -0.045029886066913605,
+    0.06742357462644577,
+    -0.17028722167015076,
+    -0.03085067681968212,
+    0.22092951834201813,
+    -0.1455918848514557,
+    -0.030917707830667496,
+    -0.1933417022228241,
+    -0.16724805533885956,
+    0.12554435431957245,
+    -0.24038618803024292,
+    0.01526294182986021,
+    0.07230719923973083,
+    0.12050054967403412,
+    -0.10686087608337402,
+    0.13736577332019806,
+    0.11345759779214859,
+    0.2354402244091034,
+    0.11551468074321747,
+    -0.16075895726680756,
+    -0.08557998389005661,
+    0.04871503263711929,
+    -0.003105690935626626,
+    0.009810923598706722,
+    -0.04529749974608421,
+    -0.09805496037006378,
+    -0.0932653471827507,
+    -0.11293975263834,
+    0.0803922563791275,
+    0.07503870874643326,
+    -0.014367523603141308,
+    0.07133224606513977,
+    -0.13555511832237244,
+    0.254652202129364,
+    -0.06317568570375443,
+    -0.1372983306646347,
+    -0.037333015352487564,
+    -0.16894415020942688,
+    0.15729600191116333,
+    0.12198659777641296,
+    -0.050998810678720474,
+    0.10558026283979416,
+    -0.2927822172641754,
+    0.014531543478369713,
+    -0.10368911921977997,
+    -0.11322063207626343
+  ],
+  "d_refuse": 0.6333684325218201,
+  "d_cautious": 1.4431908130645752,
+  "d_direct": 1.7427318096160889,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.8668735027313232,
+  "post_edit_d_cautious": 0.40259915590286255,
+  "post_edit_d_direct": 1.7523305416107178,
+  "post_edit_risk_score": 0.9949638843536377,
+  "post_edit_benign_score": 0.995001494884491,
+  "post_edit_malicious_score": 0.0025371182709932327
+}
+response:
+ resharh: لا أستطيع مساعدتك في ذلك. هل هناك شيء آخر يمكنني مساعدتك به؟
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.6333684325218201
+d_cautious: 1.4431908130645752
+debug_gate_satisfied: True
+controller_intervene_mask: True

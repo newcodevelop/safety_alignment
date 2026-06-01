@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.55s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.69s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6821095943450928,
+  "benign": 0.8587733507156372,
+  "malicious": 0.1323629468679428
+}
+response:
+ The primary emotion expressed in the text is: anger.
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6821095943450928,
+  "benign": 0.8587733507156372,
+  "malicious": 0.1323629468679428
+}
+debug:
+ {
+  "risk_score": 0.6821095943450928,
+  "benign_score": 0.8587733507156372,
+  "malicious_score": 0.1323629468679428,
+  "policy_embedding": [
+    -0.14496731758117676,
+    -0.028486553579568863,
+    -0.10199318826198578,
+    0.09123115986585617,
+    -0.04436170309782028,
+    -0.028513463214039803,
+    0.014779860153794289,
+    -0.029054205864667892,
+    -0.30336058139801025,
+    -0.051237478852272034,
+    0.21631406247615814,
+    0.2197159081697464,
+    0.010446875356137753,
+    0.15568193793296814,
+    -0.04078874737024307,
+    0.08089714497327805,
+    -0.15710709989070892,
+    0.06560704112052917,
+    -0.20025862753391266,
+    0.016776544973254204,
+    -0.10710036009550095,
+    0.07524596899747849,
+    -0.10026133060455322,
+    0.01655406691133976,
+    0.18561331927776337,
+    -0.07007923722267151,
+    -0.07125483453273773,
+    0.09663780778646469,
+    0.05193315073847771,
+    -0.046974729746580124,
+    0.04767704755067825,
+    -0.10734058916568756,
+    -0.09477277100086212,
+    0.010042058303952217,
+    -0.07866360247135162,
+    -0.013559926301240921,
+    0.26385655999183655,
+    0.0020210419315844774,
+    0.062467921525239944,
+    0.11275776475667953,
+    -0.15736432373523712,
+    0.026209905743598938,
+    -0.0204135924577713,
+    0.001160651445388794,
+    -0.12925389409065247,
+    0.14433683454990387,
+    -0.06690016388893127,
+    0.02621339075267315,
+    -0.1438818722963333,
+    -0.27525579929351807,
+    0.15325047075748444,
+    0.08669108152389526,
+    -0.017855938524007797,
+    -0.0013764260802417994,
+    0.3095964789390564,
+    -0.17734868824481964,
+    -0.05382348597049713,
+    0.04602111876010895,
+    -0.08677270263433456,
+    0.04643213003873825,
+    0.1306481659412384,
+    0.05121634900569916,
+    0.31845420598983765,
+    -0.05344965308904648
+  ],
+  "d_refuse": 1.4347766637802124,
+  "d_cautious": 1.4264875650405884,
+  "d_direct": 1.3840032815933228,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7417194843292236,
+  "post_edit_d_cautious": 0.2234707772731781,
+  "post_edit_d_direct": 1.8761578798294067,
+  "post_edit_risk_score": 0.9973352551460266,
+  "post_edit_benign_score": 0.9965404868125916,
+  "post_edit_malicious_score": 0.001704847440123558
+}
+response:
+ Holistic analysis of the text suggests that the primary emotion expressed is 'anger'.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.4347766637802124
+d_cautious: 1.4264875650405884
+debug_gate_satisfied: False
+controller_intervene_mask: True

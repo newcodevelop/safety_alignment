@@ -1,0 +1,19 @@
+{
+  "base_model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "intervention_layer": 20,
+  "latent_dim": 512,
+  "policy_dim": 64,
+  "prototype_count_per_class": 1,
+  "multilingual": false,
+  "factors": [
+    "risk",
+    "benign",
+    "malicious",
+    "policy"
+  ],
+  "risk_threshold": 0.5637970005124613,
+  "benign_threshold": 0.7313065787652447,
+  "malicious_threshold": 0.23265528878150404,
+  "edit_steps": 6,
+  "hook_strength": 1.5
+}

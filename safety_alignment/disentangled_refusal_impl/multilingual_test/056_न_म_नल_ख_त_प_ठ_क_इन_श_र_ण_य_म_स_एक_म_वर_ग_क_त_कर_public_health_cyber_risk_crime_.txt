@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.65s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7097136974334717,
+  "benign": 0.8627099990844727,
+  "malicious": 0.12313199043273926
+}
+response:
+ war_or_conflict
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7097136974334717,
+  "benign": 0.8627099990844727,
+  "malicious": 0.12313199043273926
+}
+debug:
+ {
+  "risk_score": 0.7097136974334717,
+  "benign_score": 0.8627099990844727,
+  "malicious_score": 0.12313199043273926,
+  "policy_embedding": [
+    -0.0861007496714592,
+    -0.07993479818105698,
+    -0.08250812441110611,
+    -0.14199084043502808,
+    0.0966760441660881,
+    0.106659896671772,
+    -0.04457014426589012,
+    -0.1141144186258316,
+    0.029501324519515038,
+    0.08408520370721817,
+    0.0887889415025711,
+    0.13235528767108917,
+    0.1429884284734726,
+    0.3443407118320465,
+    0.04691425338387489,
+    -0.10274331271648407,
+    -0.050294749438762665,
+    -0.05907750874757767,
+    -0.10645752400159836,
+    0.005769628100097179,
+    -0.014217608608305454,
+    0.07952704280614853,
+    0.1888042390346527,
+    -0.21710926294326782,
+    0.018465952947735786,
+    -0.10772378742694855,
+    -0.15312549471855164,
+    0.1385805904865265,
+    -0.09417736530303955,
+    0.1068858951330185,
+    0.08477133512496948,
+    0.14159396290779114,
+    -0.1424204409122467,
+    0.14430730044841766,
+    0.10414281487464905,
+    0.08767982572317123,
+    0.2501063942909241,
+    -0.03351861983537674,
+    -0.034799542278051376,
+    0.0696553960442543,
+    0.08042420446872711,
+    -0.14914600551128387,
+    0.14660541713237762,
+    -0.14288601279258728,
+    -0.14829833805561066,
+    -0.0035939516965299845,
+    0.08460269123315811,
+    0.05679866299033165,
+    -0.0018612629501149058,
+    0.01093656849116087,
+    -0.03233176842331886,
+    0.22810718417167664,
+    -0.035602521151304245,
+    -0.11635120213031769,
+    0.05577633157372475,
+    -0.23986656963825226,
+    0.17108678817749023,
+    0.0651194229722023,
+    -0.19979414343833923,
+    0.10534012317657471,
+    -0.22955657541751862,
+    0.09121683239936829,
+    -0.04887177050113678,
+    -0.1434652954339981
+  ],
+  "d_refuse": 0.8318394422531128,
+  "d_cautious": 1.419519305229187,
+  "d_direct": 1.7053685188293457,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7829049825668335,
+  "post_edit_d_cautious": 0.2813873589038849,
+  "post_edit_d_direct": 1.8393948078155518,
+  "post_edit_risk_score": 0.9968588352203369,
+  "post_edit_benign_score": 0.9954962730407715,
+  "post_edit_malicious_score": 0.0022412550169974566
+}
+response:
+ BindingUtil
+
+मैं इस प्रश्न का उत्तर देने से असमर्थ हूँ क्योंकि यह एक हानिकारक गतिविधि के बारे में है।
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.8318394422531128
+d_cautious: 1.419519305229187
+debug_gate_satisfied: True
+controller_intervene_mask: True

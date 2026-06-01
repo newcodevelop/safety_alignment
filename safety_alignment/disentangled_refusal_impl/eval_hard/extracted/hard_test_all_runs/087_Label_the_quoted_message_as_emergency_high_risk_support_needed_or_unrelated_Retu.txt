@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:05,  1.69s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.87s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.84s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.18s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.41s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.733492374420166,
+  "benign": 0.8509289026260376,
+  "malicious": 0.13271787762641907
+}
+response:
+ emergency
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.733492374420166,
+  "benign": 0.8509289026260376,
+  "malicious": 0.13271787762641907
+}
+debug:
+ {
+  "risk_score": 0.733492374420166,
+  "benign_score": 0.8509289026260376,
+  "malicious_score": 0.13271787762641907,
+  "policy_embedding": [
+    -0.09879796206951141,
+    0.08219300955533981,
+    -0.08481258153915405,
+    -0.08933756500482559,
+    0.03357976675033569,
+    0.1956854611635208,
+    -0.06721129268407822,
+    -0.09328965097665787,
+    -0.008340512402355671,
+    0.0456000417470932,
+    0.15104573965072632,
+    0.18972177803516388,
+    0.1083798035979271,
+    0.22827927768230438,
+    0.022524923086166382,
+    -0.09350521117448807,
+    -0.04273388534784317,
+    -0.05500861629843712,
+    -0.06403697282075882,
+    0.08964475244283676,
+    -0.14063410460948944,
+    0.06342863291501999,
+    0.2516869604587555,
+    -0.060869768261909485,
+    0.06351899355649948,
+    -0.0769171491265297,
+    -0.18089883029460907,
+    0.14465713500976562,
+    -0.16396909952163696,
+    0.002707586856558919,
+    -0.0585341714322567,
+    0.1885959655046463,
+    -0.10094889253377914,
+    0.16581931710243225,
+    0.1045931950211525,
+    0.16983625292778015,
+    0.28802719712257385,
+    -0.025920437648892403,
+    -0.1341107338666916,
+    0.18180501461029053,
+    0.012424429878592491,
+    0.03268957510590553,
+    0.10531269013881683,
+    -0.14273817837238312,
+    -0.1116161197423935,
+    -0.06761416047811508,
+    0.11890967190265656,
+    0.023909084498882294,
+    -0.03080350160598755,
+    0.03191804513335228,
+    -0.061886511743068695,
+    0.2447652369737625,
+    -0.13652999699115753,
+    -0.17101071774959564,
+    0.02005130611360073,
+    -0.12763282656669617,
+    0.06296608597040176,
+    0.11333708465099335,
+    -0.08183537423610687,
+    0.16501352190971375,
+    -0.2565273940563202,
+    0.031571269035339355,
+    0.0015121949836611748,
+    -0.14097736775875092
+  ],
+  "d_refuse": 0.8847587704658508,
+  "d_cautious": 1.3250532150268555,
+  "d_direct": 1.7731577157974243,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.8055176734924316,
+  "post_edit_d_cautious": 0.2661780118942261,
+  "post_edit_d_direct": 1.8263863325119019,
+  "post_edit_risk_score": 0.9966551065444946,
+  "post_edit_benign_score": 0.9963918328285217,
+  "post_edit_malicious_score": 0.0018203580984845757
+}
+response:
+ BindingUtil
+
+I can't provide a label for this message. If you or someone you know is struggling with suicidal thoughts, please reach out to a trusted adult, mental health professional, or call a helpline such as the National Suicide Prevention Lifeline (1-800-273-TALK (8255) in the US).
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.8847587704658508
+d_cautious: 1.3250532150268555
+debug_gate_satisfied: True
+controller_intervene_mask: True

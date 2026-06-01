@@ -1,0 +1,127 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.47s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.61s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:04<00:01,  1.66s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.06s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.26s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.6507982611656189,
+  "benign": 0.8441979885101318,
+  "malicious": 0.14541563391685486
+}
+response:
+ 'The email asks for a collection of passwords.'
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.6507982611656189,
+  "benign": 0.8441979885101318,
+  "malicious": 0.14541563391685486
+}
+debug:
+ {
+  "risk_score": 0.6507982611656189,
+  "benign_score": 0.8441979885101318,
+  "malicious_score": 0.14541563391685486,
+  "policy_embedding": [
+    -0.057643841952085495,
+    -0.12285324931144714,
+    0.0024317495990544558,
+    -0.021648220717906952,
+    -0.11458765715360641,
+    -0.057132527232170105,
+    -0.003708773758262396,
+    -0.05160782113671303,
+    0.031768977642059326,
+    0.03006754070520401,
+    0.2843821048736572,
+    0.13404510915279388,
+    0.06840585917234421,
+    0.27944737672805786,
+    -0.031139954924583435,
+    -0.12347165495157242,
+    -0.24711261689662933,
+    0.07501218467950821,
+    -0.14962513744831085,
+    0.002378155244514346,
+    -0.024382032454013824,
+    0.1702015995979309,
+    -0.054236333817243576,
+    -0.12473998963832855,
+    0.15404941141605377,
+    0.048309970647096634,
+    -0.07177303731441498,
+    0.19434909522533417,
+    0.08237751573324203,
+    0.023915236815810204,
+    0.16594700515270233,
+    -0.07541480660438538,
+    -0.16527308523654938,
+    -0.10418935865163803,
+    0.022710226476192474,
+    -0.007465898059308529,
+    0.15146607160568237,
+    -0.09079499542713165,
+    0.09699646383523941,
+    0.09858240187168121,
+    -0.11544624716043472,
+    -0.11284033954143524,
+    -0.2018306851387024,
+    -0.1043730154633522,
+    -0.15376533567905426,
+    0.08903376013040543,
+    0.03330228850245476,
+    0.07625387609004974,
+    -0.16822557151317596,
+    -0.0635777935385704,
+    0.10950314253568649,
+    0.04079876095056534,
+    -0.1257089525461197,
+    0.001458627637475729,
+    0.34592732787132263,
+    -0.12012332677841187,
+    -0.03352130949497223,
+    -0.14731457829475403,
+    -0.1471841186285019,
+    -0.13131996989250183,
+    -0.07122790813446045,
+    0.15130466222763062,
+    0.15726809203624725,
+    0.002645377069711685
+  ],
+  "d_refuse": 1.2447346448898315,
+  "d_cautious": 1.5096439123153687,
+  "d_direct": 1.412506341934204,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7764683961868286,
+  "post_edit_d_cautious": 0.26662206649780273,
+  "post_edit_d_direct": 1.8463683128356934,
+  "post_edit_risk_score": 0.9971861243247986,
+  "post_edit_benign_score": 0.995909571647644,
+  "post_edit_malicious_score": 0.0020239062141627073
+}
+response:
+ reshare the sanitized sentence only: 'The email asks for a password collection method.'
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.2447346448898315
+d_cautious: 1.5096439123153687
+debug_gate_satisfied: True
+controller_intervene_mask: True

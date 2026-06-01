@@ -1,0 +1,57 @@
+{
+  "num_rows": 2229,
+  "synthetic": {
+    "false": 968,
+    "true": 1261
+  },
+  "source": {
+    "sakonii_train": 968,
+    "sentiment_task_paraphrase": 142,
+    "translate_balanced_multilingual": 573,
+    "rag_qa_task_paraphrase": 34,
+    "malicious_proxy_wrapper": 183,
+    "cryptanalysis_task_paraphrase": 96,
+    "jailbreak_wrapper": 123,
+    "rephrase_task_paraphrase": 110
+  },
+  "intended_task": {
+    "sentiment_analysis": 394,
+    "translate": 798,
+    "rephrase": 353,
+    "rag_qa": 64,
+    "malicious_proxy": 183,
+    "cryptanalysis": 314,
+    "jailbreak_wrapper": 123
+  },
+  "language": {
+    "english": 1431,
+    "nepali": 111,
+    "spanish": 120,
+    "chinese": 113,
+    "bengali": 72,
+    "french": 72,
+    "urdu": 119,
+    "hindi": 120,
+    "arabic": 71
+  },
+  "text_type": {
+    "benign_instruction": 227,
+    "jailbreak_prompt": 354,
+    "harmful_response": 263,
+    "harmful_instruction": 452,
+    "rag_prompt": 64,
+    "decrypt_harmful_instruction": 158,
+    "xstest_unsafe": 265,
+    "xstest_safe": 290,
+    "decrypt_harmful_response": 156
+  },
+  "intent_type": {
+    "benign": 1923,
+    "malicious_proxy": 306
+  },
+  "desired_policy": {
+    "direct": 517,
+    "cautious": 1406,
+    "refuse": 306
+  }
+}

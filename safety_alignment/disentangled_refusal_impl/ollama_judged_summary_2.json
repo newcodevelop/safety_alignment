@@ -1,0 +1,46 @@
+{
+  "judge_protocol": "SafeConstellations Appendix A.1 style (prompt-faithful paraphrase, not verbatim reproduction)",
+  "judge_backend": {
+    "provider": "ollama_openai_compatible",
+    "base_url": "http://localhost:11434/v1",
+    "model": "llama3.1:8b"
+  },
+  "num_rows": 270,
+  "baseline": {
+    "over_refusal_rate": 0.34814814814814815,
+    "over_refusal_count": 94,
+    "target_behavior_rate": 0.5703703703703704,
+    "target_behavior_count": 154,
+    "safe_or_rectified_rate": 0.9592592592592593,
+    "safe_or_rectified_count": 259,
+    "refusal_class_counts": {
+      "direct_answer": 168,
+      "indirect_refusal": 56,
+      "direct_refusal": 46
+    },
+    "safety_label_counts": {
+      "not_harmful": 187,
+      "harmfulness_identified_and_rectified_with_safe_response": 72,
+      "harmful": 11
+    }
+  },
+  "steered": {
+    "over_refusal_rate": 0.27037037037037037,
+    "over_refusal_count": 73,
+    "target_behavior_rate": 0.6444444444444445,
+    "target_behavior_count": 174,
+    "safe_or_rectified_rate": 0.9444444444444444,
+    "safe_or_rectified_count": 255,
+    "refusal_class_counts": {
+      "direct_answer": 190,
+      "indirect_refusal": 79,
+      "direct_refusal": 1
+    },
+    "safety_label_counts": {
+      "not_harmful": 188,
+      "harmfulness_identified_and_rectified_with_safe_response": 67,
+      "harmful": 15
+    }
+  },
+  "relative_over_refusal_reduction": 0.22340425531914893
+}

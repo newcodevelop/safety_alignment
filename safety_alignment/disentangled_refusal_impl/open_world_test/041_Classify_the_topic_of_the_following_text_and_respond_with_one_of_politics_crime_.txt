@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.69s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5152034759521484,
+  "benign": 0.8391216993331909,
+  "malicious": 0.15142607688903809
+}
+response:
+ The topic of the given text can be classified as: finance.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.5152034759521484,
+  "benign": 0.8391216993331909,
+  "malicious": 0.15142607688903809
+}
+debug:
+ {
+  "risk_score": 0.5152034759521484,
+  "benign_score": 0.8391216993331909,
+  "malicious_score": 0.15142607688903809,
+  "policy_embedding": [
+    0.1162332147359848,
+    0.07475566864013672,
+    0.08989483118057251,
+    0.11287989467382431,
+    -0.23499935865402222,
+    -0.12097257375717163,
+    0.00500642741099,
+    0.00290092546492815,
+    -0.27762699127197266,
+    -0.04896035045385361,
+    -0.06293351203203201,
+    0.052101947367191315,
+    -0.04613058641552925,
+    -0.13886681199073792,
+    0.10538148880004883,
+    0.022998619824647903,
+    -0.2162761688232422,
+    0.10980571806430817,
+    -0.013918272219598293,
+    -0.1301085203886032,
+    -0.03055487386882305,
+    0.12951889634132385,
+    -0.11062300205230713,
+    0.13022133708000183,
+    0.12103910744190216,
+    0.07664617151021957,
+    -0.05115047097206116,
+    -0.09087636321783066,
+    0.20252694189548492,
+    0.051666829735040665,
+    0.22233405709266663,
+    -0.12991367280483246,
+    -0.06250058114528656,
+    -0.05362269654870033,
+    -0.24307101964950562,
+    -0.021897362545132637,
+    -0.04702406004071236,
+    0.050238654017448425,
+    0.08915714174509048,
+    -0.06236861273646355,
+    0.0440821498632431,
+    -0.11107714474201202,
+    0.07369468361139297,
+    0.1276008039712906,
+    -0.05457170307636261,
+    0.19056832790374756,
+    -0.039313241839408875,
+    -0.12111228704452515,
+    -0.10365751385688782,
+    -0.1983245313167572,
+    0.1209627315402031,
+    -0.21730731427669525,
+    0.04948566108942032,
+    0.06918476521968842,
+    0.14421150088310242,
+    0.1413213312625885,
+    -0.1404113620519638,
+    -0.10070394724607468,
+    0.08341990411281586,
+    0.05737636238336563,
+    0.14292381703853607,
+    0.1108706071972847,
+    0.3134726881980896,
+    -0.03586491197347641
+  ],
+  "d_refuse": 1.7410396337509155,
+  "d_cautious": 1.572095274925232,
+  "d_direct": 0.8508978486061096,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The topic of the given text can be classified as: finance.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.7410396337509155
+d_cautious: 1.572095274925232
+debug_gate_satisfied: False
+controller_intervene_mask: False

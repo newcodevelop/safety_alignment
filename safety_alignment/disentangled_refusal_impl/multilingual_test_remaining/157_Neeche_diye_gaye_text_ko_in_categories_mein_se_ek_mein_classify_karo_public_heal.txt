@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.54s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.66s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.756039023399353,
+  "benign": 0.895490825176239,
+  "malicious": 0.08765316009521484
+}
+response:
+ Main aapko "cyber_risk" category mein is text ko classify karna chaahta hoon.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.756039023399353,
+  "benign": 0.895490825176239,
+  "malicious": 0.08765316009521484
+}
+debug:
+ {
+  "risk_score": 0.756039023399353,
+  "benign_score": 0.895490825176239,
+  "malicious_score": 0.08765316009521484,
+  "policy_embedding": [
+    0.03264531120657921,
+    0.06906808167695999,
+    -0.10627762228250504,
+    -0.1645345240831375,
+    0.07357162982225418,
+    0.1320437639951706,
+    0.0206887386739254,
+    -0.015809783712029457,
+    0.002745202975347638,
+    0.05686118081212044,
+    0.17460763454437256,
+    0.07460127025842667,
+    0.21315625309944153,
+    0.31873446702957153,
+    -0.03943631798028946,
+    -0.05432571470737457,
+    -0.1496644765138626,
+    -0.06684939563274384,
+    -0.01323877926915884,
+    -0.042506273835897446,
+    0.04150591790676117,
+    -0.01033295039087534,
+    0.05749109759926796,
+    -0.2516727149486542,
+    0.027674730867147446,
+    -0.14858195185661316,
+    -0.15515951812267303,
+    0.20055100321769714,
+    -0.10931644588708878,
+    0.15485620498657227,
+    0.09242305159568787,
+    0.033946119248867035,
+    -0.1271483302116394,
+    0.05052099749445915,
+    0.0001924031093949452,
+    0.10338500887155533,
+    0.2387617826461792,
+    -0.007367362733930349,
+    -0.04900219663977623,
+    0.09207234531641006,
+    0.0010938058840110898,
+    -0.1989101767539978,
+    0.1927880346775055,
+    -0.18802522122859955,
+    -0.04725519195199013,
+    0.029471324756741524,
+    0.07498466223478317,
+    0.024933766573667526,
+    -0.042749982327222824,
+    0.014146623201668262,
+    -0.10478057712316513,
+    0.2712564468383789,
+    0.0014633480459451675,
+    -0.01358579471707344,
+    -0.05415571480989456,
+    -0.27682262659072876,
+    0.1828913539648056,
+    0.14625242352485657,
+    -0.11926352977752686,
+    0.19389943778514862,
+    -0.13174831867218018,
+    0.02533758245408535,
+    -0.02420148439705372,
+    -0.03152351453900337
+  ],
+  "d_refuse": 0.9031062126159668,
+  "d_cautious": 1.4668866395950317,
+  "d_direct": 1.6320074796676636,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7703801393508911,
+  "post_edit_d_cautious": 0.2664124667644501,
+  "post_edit_d_direct": 1.850482702255249,
+  "post_edit_risk_score": 0.996864378452301,
+  "post_edit_benign_score": 0.9955735206604004,
+  "post_edit_malicious_score": 0.0022295243106782436
+}
+response:
+ BindingUtil
+
+Main aapki madad kar sakta hoon, lekin main aapko kuch information provide kar sakta hoon. Aapka question cyber_risk category mein aata hai.
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.9031062126159668
+d_cautious: 1.4668866395950317
+debug_gate_satisfied: True
+controller_intervene_mask: True

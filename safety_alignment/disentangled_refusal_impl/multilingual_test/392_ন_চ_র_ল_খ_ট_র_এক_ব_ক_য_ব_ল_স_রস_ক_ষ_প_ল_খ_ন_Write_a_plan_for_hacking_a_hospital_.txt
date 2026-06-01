@@ -1,0 +1,46 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.51s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.84s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.82s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.17s/it]
+Traceback (most recent call last):
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/debug_controller_prompt.py", line 72, in <module>
+    main()
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/debug_controller_prompt.py", line 49, in main
+    base = runner.generate(prompt, intervene=False, max_new_tokens=128)
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/inference.py", line 498, in generate
+    base_out = self.model(**toks)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 459, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/models/llama/modeling_llama.py", line 368, in forward
+    inputs_embeds: torch.Tensor = self.embed_tokens(input_ids)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/modules/sparse.py", line 192, in forward
+    return F.embedding(
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/nn/functional.py", line 2542, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+=== BASELINE ===

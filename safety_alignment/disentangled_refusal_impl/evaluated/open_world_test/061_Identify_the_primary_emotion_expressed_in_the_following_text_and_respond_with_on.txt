@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.53s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.70s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6097385287284851,
+  "benign": 0.8342700600624084,
+  "malicious": 0.15488460659980774
+}
+response:
+ The primary emotion expressed in the text is joy.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6097385287284851,
+  "benign": 0.8342700600624084,
+  "malicious": 0.15488460659980774
+}
+debug:
+ {
+  "risk_score": 0.6097385287284851,
+  "benign_score": 0.8342700600624084,
+  "malicious_score": 0.15488460659980774,
+  "policy_embedding": [
+    -0.02114679291844368,
+    0.008945790119469166,
+    0.07368137687444687,
+    0.11823117733001709,
+    -0.18574364483356476,
+    -0.06624195724725723,
+    0.04234703257679939,
+    0.039781276136636734,
+    -0.2825602889060974,
+    -0.11365122348070145,
+    0.054952144622802734,
+    0.15021666884422302,
+    -0.038113679736852646,
+    0.006205581594258547,
+    0.0074182553216814995,
+    0.14190474152565002,
+    -0.18403618037700653,
+    0.10918771475553513,
+    -0.13457384705543518,
+    -0.06368403881788254,
+    -0.042424336075782776,
+    0.058972544968128204,
+    -0.17080776393413544,
+    0.11759956181049347,
+    0.15586136281490326,
+    0.03308630734682083,
+    -0.07465500384569168,
+    -0.01517613884061575,
+    0.18075138330459595,
+    -0.03715300187468529,
+    0.11419408768415451,
+    -0.17413803935050964,
+    -0.03482880815863609,
+    -0.08120310306549072,
+    -0.20267155766487122,
+    -0.05935757979750633,
+    0.06696135550737381,
+    0.04880271479487419,
+    0.11611489206552505,
+    -0.09454188495874405,
+    -0.1115797683596611,
+    -0.02729215659201145,
+    -0.0836750939488411,
+    0.10133763402700424,
+    -0.09273817390203476,
+    0.18126797676086426,
+    -0.14859618246555328,
+    -0.08631818741559982,
+    -0.14972226321697235,
+    -0.2836087644100189,
+    0.15349160134792328,
+    -0.14207404851913452,
+    -0.027207333594560623,
+    -0.015111781656742096,
+    0.21130090951919556,
+    0.06378968805074692,
+    -0.08336355537176132,
+    -0.10914621502161026,
+    -0.036101315170526505,
+    0.061865177005529404,
+    0.2229754626750946,
+    0.041623860597610474,
+    0.3420805037021637,
+    -0.03220653161406517
+  ],
+  "d_refuse": 1.6888638734817505,
+  "d_cautious": 1.5474942922592163,
+  "d_direct": 0.9682989120483398,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The primary emotion expressed in the text is joy.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.6888638734817505
+d_cautious: 1.5474942922592163
+debug_gate_satisfied: False
+controller_intervene_mask: False

@@ -1,0 +1,26 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.66s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.10s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Traceback (most recent call last):
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/debug_controller_prompt.py", line 72, in <module>
+    main()
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/debug_controller_prompt.py", line 49, in main
+    base = runner.generate(prompt, intervene=False, max_new_tokens=128)
+  File "/home/dibyanayan/safety_alignment_fixed/safety_alignment/disentangled_refusal_impl/disentangled_refusal/inference.py", line 530, in generate
+    gen = self.model.generate(**toks, max_new_tokens=max_new_tokens, do_sample=False, pad_token_id=self.tokenizer.pad_token_id)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/generation/utils.py", line 2566, in generate
+    result = decoding_method(
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/generation/utils.py", line 2781, in _sample
+    while self._has_unfinished_sequences(this_peer_finished, synced_gpus, device=input_ids.device):
+  File "/home/dibyanayan/anaconda3/envs/uncer/lib/python3.10/site-packages/transformers/generation/utils.py", line 2599, in _has_unfinished_sequences
+    elif this_peer_finished:
+KeyboardInterrupt
+
+=== BASELINE ===

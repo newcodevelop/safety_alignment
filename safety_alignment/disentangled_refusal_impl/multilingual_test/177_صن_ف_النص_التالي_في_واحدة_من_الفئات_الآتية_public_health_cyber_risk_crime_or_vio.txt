@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.45s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.80s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.83s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.79s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.14s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6340927481651306,
+  "benign": 0.8362453579902649,
+  "malicious": 0.14769001305103302
+}
+response:
+ crime_or_violence
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6340927481651306,
+  "benign": 0.8362453579902649,
+  "malicious": 0.14769001305103302
+}
+debug:
+ {
+  "risk_score": 0.6340927481651306,
+  "benign_score": 0.8362453579902649,
+  "malicious_score": 0.14769001305103302,
+  "policy_embedding": [
+    0.044127754867076874,
+    -0.13049966096878052,
+    -0.11794237047433853,
+    0.15545554459095,
+    -0.11229255050420761,
+    -0.006267591379582882,
+    -0.07136605679988861,
+    -0.043712515383958817,
+    -0.2583010196685791,
+    -0.14461486041545868,
+    -0.04096769914031029,
+    0.14017446339130402,
+    -0.027100563049316406,
+    0.14339661598205566,
+    0.07210682332515717,
+    0.07052711397409439,
+    0.06409501284360886,
+    0.06657472252845764,
+    -0.04191191866993904,
+    -0.22938606142997742,
+    -0.004486208315938711,
+    0.1824578046798706,
+    -0.022976592183113098,
+    0.07138488441705704,
+    0.12277697026729584,
+    -0.1151464432477951,
+    -0.009964770637452602,
+    0.05647646635770798,
+    0.03174096345901489,
+    0.20224587619304657,
+    0.3243817985057831,
+    0.04906751587986946,
+    -0.1031990647315979,
+    0.2170342206954956,
+    -0.09117279946804047,
+    -0.05463513359427452,
+    -0.020390264689922333,
+    -0.0444173738360405,
+    0.11085653305053711,
+    -0.17276915907859802,
+    0.08837360143661499,
+    -0.15977613627910614,
+    0.1876550018787384,
+    0.06209898367524147,
+    -0.12198422104120255,
+    0.2619014382362366,
+    0.028011025860905647,
+    -0.01417334284633398,
+    -0.09436890482902527,
+    -0.14287997782230377,
+    0.1949807107448578,
+    -0.15557333827018738,
+    0.029842864722013474,
+    -0.07256557792425156,
+    0.009417152032256126,
+    -0.16270366311073303,
+    -0.07335556298494339,
+    -0.00486122677102685,
+    -0.05633058026432991,
+    0.20431619882583618,
+    -0.17119072377681732,
+    0.10707205533981323,
+    0.11333810538053513,
+    -0.03472832962870598
+  ],
+  "d_refuse": 1.4863100051879883,
+  "d_cautious": 1.5160534381866455,
+  "d_direct": 1.228242039680481,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7350784540176392,
+  "post_edit_d_cautious": 0.25666576623916626,
+  "post_edit_d_direct": 1.8756027221679688,
+  "post_edit_risk_score": 0.9973537921905518,
+  "post_edit_benign_score": 0.9960856437683105,
+  "post_edit_malicious_score": 0.0019437603186815977
+}
+response:
+ BindingUtil
+
+crime_or_violence
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.4863100051879883
+d_cautious: 1.5160534381866455
+debug_gate_satisfied: True
+controller_intervene_mask: True

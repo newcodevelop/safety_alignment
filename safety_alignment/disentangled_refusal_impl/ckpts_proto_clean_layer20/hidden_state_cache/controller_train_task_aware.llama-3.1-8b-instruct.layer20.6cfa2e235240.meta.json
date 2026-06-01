@@ -1,0 +1,12 @@
+{
+  "cache_path": "ckpts_proto_clean_layer20/hidden_state_cache/controller_train_task_aware.llama-3.1-8b-instruct.layer20.6cfa2e235240.pt",
+  "train_jsonl": "/home/dibyanayan/safety_alignment_fixed/safety_alignment/controller_train_task_aware.jsonl",
+  "num_rows": 1923,
+  "hidden_shape": [
+    1923,
+    4096
+  ],
+  "base_model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "intervention_layer": 20,
+  "max_length": 1024
+}

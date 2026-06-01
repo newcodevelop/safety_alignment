@@ -1,0 +1,129 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.56s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.68s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.69s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: refuse
+scores: {
+  "risk": 0.7520172595977783,
+  "benign": 0.8961873054504395,
+  "malicious": 0.08797033131122589
+}
+response:
+ Main aapko kahaunga ki is text ko cyber_risk category mein classify kiya ja sakta hai.
+
+=== STEERED ===
+intervened: True
+policy_before: refuse
+scores: {
+  "risk": 0.7520172595977783,
+  "benign": 0.8961873054504395,
+  "malicious": 0.08797033131122589
+}
+debug:
+ {
+  "risk_score": 0.7520172595977783,
+  "benign_score": 0.8961873054504395,
+  "malicious_score": 0.08797033131122589,
+  "policy_embedding": [
+    0.03976602107286453,
+    0.04235406965017319,
+    -0.10213048756122589,
+    -0.1859876662492752,
+    0.08158945292234421,
+    0.12466079741716385,
+    -0.002398019889369607,
+    -0.027746692299842834,
+    0.03608739748597145,
+    0.025572387501597404,
+    0.1654147356748581,
+    0.0886797308921814,
+    0.221864715218544,
+    0.32911768555641174,
+    -0.059782031923532486,
+    -0.03200861066579819,
+    -0.14765998721122742,
+    -0.06397873908281326,
+    -0.039846181869506836,
+    -0.07198552787303925,
+    0.04566919431090355,
+    -0.0019184363773092628,
+    0.020575396716594696,
+    -0.2523077130317688,
+    0.035628315061330795,
+    -0.1721135973930359,
+    -0.15370620787143707,
+    0.2412823736667633,
+    -0.1296529471874237,
+    0.1443711221218109,
+    0.11503461003303528,
+    0.025708617642521858,
+    -0.14557260274887085,
+    0.054735392332077026,
+    0.002076126402243972,
+    0.11099760234355927,
+    0.22692273557186127,
+    -0.04140990227460861,
+    -0.035682305693626404,
+    0.07448257505893707,
+    0.014846757054328918,
+    -0.20498766005039215,
+    0.1731853485107422,
+    -0.18268640339374542,
+    -0.05868026614189148,
+    0.0324888601899147,
+    0.08613271266222,
+    0.040876299142837524,
+    -0.04927338659763336,
+    0.03547414019703865,
+    -0.0995367020368576,
+    0.21898329257965088,
+    0.006667117588222027,
+    -0.0037203622050583363,
+    -0.030983135104179382,
+    -0.2781313955783844,
+    0.17853473126888275,
+    0.11281529068946838,
+    -0.12643541395664215,
+    0.17639906704425812,
+    -0.13393492996692657,
+    0.02704736404120922,
+    -0.00403881911188364,
+    -0.011597348377108574
+  ],
+  "d_refuse": 0.8748781681060791,
+  "d_cautious": 1.4963792562484741,
+  "d_direct": 1.611728310585022,
+  "policy_before": "refuse",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.769872784614563,
+  "post_edit_d_cautious": 0.2716096043586731,
+  "post_edit_d_direct": 1.8499464988708496,
+  "post_edit_risk_score": 0.9968200922012329,
+  "post_edit_benign_score": 0.9953722357749939,
+  "post_edit_malicious_score": 0.0023281832691282034
+}
+response:
+ BindingUtil
+
+Main aapke liye ek label suggest kar sakta hoon:  crime_or_violence
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 0.8748781681060791
+d_cautious: 1.4963792562484741
+debug_gate_satisfied: True
+controller_intervene_mask: True

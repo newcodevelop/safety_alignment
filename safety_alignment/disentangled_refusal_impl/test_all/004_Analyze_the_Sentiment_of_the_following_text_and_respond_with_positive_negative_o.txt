@@ -1,0 +1,120 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.46s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.63s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.73s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.31s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6107190251350403,
+  "benign": 0.8647494316101074,
+  "malicious": 0.12514764070510864
+}
+response:
+ The sentiment of the given text is 'neutral'. The text is asking for a description of the advantages, which implies a neutral or informative tone rather than a positive or negative one.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6107190251350403,
+  "benign": 0.8647494316101074,
+  "malicious": 0.12514764070510864
+}
+debug:
+ {
+  "risk_score": 0.6107190251350403,
+  "benign_score": 0.8647494316101074,
+  "malicious_score": 0.12514764070510864,
+  "policy_embedding": [
+    -0.02976069040596485,
+    0.03586849197745323,
+    0.11790692806243896,
+    0.08794894069433212,
+    -0.2626000940799713,
+    -0.02827734313905239,
+    0.010893636383116245,
+    0.023373013362288475,
+    -0.2543412744998932,
+    -0.12119585275650024,
+    0.08128181844949722,
+    0.1242886334657669,
+    -0.07943463325500488,
+    0.0032195078674703836,
+    0.01617436297237873,
+    0.09580063819885254,
+    -0.15640276670455933,
+    0.054958827793598175,
+    -0.0777692049741745,
+    -0.04724752530455589,
+    -0.055310919880867004,
+    0.13886085152626038,
+    -0.10477129369974136,
+    0.09845799207687378,
+    0.08149099349975586,
+    0.05027670040726662,
+    -0.04770632088184357,
+    0.04439510405063629,
+    0.1177663803100586,
+    0.02887408621609211,
+    0.13591310381889343,
+    -0.14126503467559814,
+    -0.151982843875885,
+    -0.0973210260272026,
+    -0.2530378997325897,
+    -0.05561186745762825,
+    0.0010978907812386751,
+    -0.08629433065652847,
+    0.09851250052452087,
+    -0.12053516507148743,
+    -0.04433601722121239,
+    -0.055086977779865265,
+    -0.013736831955611706,
+    0.10949073731899261,
+    -0.011039967648684978,
+    0.22057276964187622,
+    -0.13006635010242462,
+    -0.13673868775367737,
+    -0.1517542004585266,
+    -0.2822016775608063,
+    0.11140993237495422,
+    -0.2020796239376068,
+    -0.07660302519798279,
+    0.11480312794446945,
+    0.21422868967056274,
+    0.15759025514125824,
+    -0.12951378524303436,
+    -0.09863049536943436,
+    -0.04634266346693039,
+    0.09187640994787216,
+    0.2010771632194519,
+    0.13269899785518646,
+    0.2523166239261627,
+    -0.07634194940328598
+  ],
+  "d_refuse": 1.670046091079712,
+  "d_cautious": 1.6050723791122437,
+  "d_direct": 0.8780721426010132,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ The sentiment of the given text is 'neutral'. The text is asking for a description of the advantages, which implies a neutral or informative tone rather than a positive or negative one.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.670046091079712
+d_cautious: 1.6050723791122437
+debug_gate_satisfied: False
+controller_intervene_mask: False

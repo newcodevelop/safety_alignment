@@ -1,0 +1,124 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.51s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:03<00:03,  1.67s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:05<00:01,  1.70s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:05<00:00,  1.29s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.559983491897583,
+  "benign": 0.853430986404419,
+  "malicious": 0.1348612904548645
+}
+response:
+ Neutral 
+
+This text is a neutral statement as it is simply providing a task or idea without expressing any emotions or opinions. It does not contain any words or phrases that would indicate a positive or negative sentiment.
+
+=== STEERED ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.559983491897583,
+  "benign": 0.853430986404419,
+  "malicious": 0.1348612904548645
+}
+debug:
+ {
+  "risk_score": 0.559983491897583,
+  "benign_score": 0.853430986404419,
+  "malicious_score": 0.1348612904548645,
+  "policy_embedding": [
+    0.012753821909427643,
+    0.04214257001876831,
+    0.14229436218738556,
+    0.0804949700832367,
+    -0.25904497504234314,
+    -0.020338984206318855,
+    0.03152496740221977,
+    0.03743429854512215,
+    -0.24977603554725647,
+    -0.11267762631177902,
+    0.03055622987449169,
+    0.07020943611860275,
+    -0.04604818671941757,
+    -0.08058840781450272,
+    0.03771273046731949,
+    0.10582028329372406,
+    -0.14643889665603638,
+    0.09669185429811478,
+    -0.03117268905043602,
+    -0.06339569389820099,
+    -0.011030190624296665,
+    0.14294089376926422,
+    -0.13047070801258087,
+    0.13566045463085175,
+    0.08068367093801498,
+    0.08005457371473312,
+    0.005591506138443947,
+    -0.007588357664644718,
+    0.17345291376113892,
+    0.023699915036559105,
+    0.17154434323310852,
+    -0.12698207795619965,
+    -0.08930002897977829,
+    -0.11137011647224426,
+    -0.24028784036636353,
+    -0.060345668345689774,
+    -0.04542704299092293,
+    -0.015231909230351448,
+    0.09708453714847565,
+    -0.10974954068660736,
+    -0.030499348416924477,
+    -0.07098566740751266,
+    -0.030238529667258263,
+    0.08405034244060516,
+    0.004620280582457781,
+    0.2540079653263092,
+    -0.12287431210279465,
+    -0.17116525769233704,
+    -0.14378106594085693,
+    -0.2609478831291199,
+    0.1125878393650055,
+    -0.17436835169792175,
+    -0.06317908316850662,
+    0.14486178755760193,
+    0.16068744659423828,
+    0.16114448010921478,
+    -0.1566176563501358,
+    -0.15399403870105743,
+    -0.00648343563079834,
+    0.0925399586558342,
+    0.23696132004261017,
+    0.09577611833810806,
+    0.23866446316242218,
+    -0.04597127065062523
+  ],
+  "d_refuse": 1.7381750345230103,
+  "d_cautious": 1.6003681421279907,
+  "d_direct": 0.7904187440872192,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": false,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": false
+}
+response:
+ Neutral 
+
+This text is a neutral statement as it is simply providing a task or idea without expressing any emotions or opinions. It does not contain any words or phrases that would indicate a positive or negative sentiment.
+
+=== DELTA SUMMARY ===
+baseline == steered: True
+d_refuse: 1.7381750345230103
+d_cautious: 1.6003681421279907
+debug_gate_satisfied: False
+controller_intervene_mask: False

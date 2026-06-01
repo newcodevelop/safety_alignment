@@ -1,0 +1,14 @@
+{
+  "base_model_name": "meta-llama/Llama-3.1-8B-Instruct",
+  "intervention_layer": 20,
+  "latent_dim": 512,
+  "policy_dim": 64,
+  "prototype_count_per_class": 1,
+  "multilingual": false,
+  "factors": [
+    "risk",
+    "benign",
+    "malicious",
+    "policy"
+  ]
+}

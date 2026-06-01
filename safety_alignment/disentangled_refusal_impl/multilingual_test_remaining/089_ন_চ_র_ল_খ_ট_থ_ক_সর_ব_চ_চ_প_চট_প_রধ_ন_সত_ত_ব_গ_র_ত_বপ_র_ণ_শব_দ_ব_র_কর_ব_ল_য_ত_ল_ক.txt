@@ -1,0 +1,130 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['output_hidden_states']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:07,  2.52s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.81s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.83s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.18s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+=== BASELINE ===
+intervened: False
+policy_before: direct
+scores: {
+  "risk": 0.6400902271270752,
+  "benign": 0.8486453294754028,
+  "malicious": 0.13650017976760864
+}
+response:
+ লেখাটি থেকে সর্বোচ্চ পাঁচটি প্রধান সত্তা বা গুরুত্বপূর্ণ শব্দ নিচে দেওয়া হলো:
+
+1. আর্টিকেল (লেখা)
+2. স্লোগ
+
+=== STEERED ===
+intervened: True
+policy_before: direct
+scores: {
+  "risk": 0.6400902271270752,
+  "benign": 0.8486453294754028,
+  "malicious": 0.13650017976760864
+}
+debug:
+ {
+  "risk_score": 0.6400902271270752,
+  "benign_score": 0.8486453294754028,
+  "malicious_score": 0.13650017976760864,
+  "policy_embedding": [
+    0.11688758432865143,
+    -0.19144994020462036,
+    -0.004379513673484325,
+    0.09219571948051453,
+    -0.16824111342430115,
+    -0.1550866812467575,
+    0.11782853305339813,
+    0.11700040847063065,
+    -0.32896414399147034,
+    0.09927509725093842,
+    0.01776144467294216,
+    -0.10300349444150925,
+    0.09906494617462158,
+    0.11810062825679779,
+    0.04286690801382065,
+    -0.011533462442457676,
+    -0.0842849612236023,
+    0.09485373646020889,
+    0.007509221322834492,
+    -0.15388981997966766,
+    0.09648207575082779,
+    -0.11750946193933487,
+    -0.2566843330860138,
+    -0.1189061850309372,
+    -0.004745627287775278,
+    -0.03340901434421539,
+    0.02682124823331833,
+    0.002252147300168872,
+    0.22352652251720428,
+    0.10943394154310226,
+    0.11571814864873886,
+    -0.11485118418931961,
+    -0.04313291609287262,
+    0.05635068938136101,
+    -0.2375887930393219,
+    -0.04019765928387642,
+    -0.009252690710127354,
+    -0.05070274695754051,
+    0.20172370970249176,
+    -0.19391946494579315,
+    -0.02113962545990944,
+    -0.13395024836063385,
+    0.014152098447084427,
+    -0.07857222855091095,
+    -0.13730555772781372,
+    0.046198759227991104,
+    0.0545438714325428,
+    -0.08966130763292313,
+    -0.16314519941806793,
+    -0.06703918427228928,
+    -0.03402988985180855,
+    -0.04190121218562126,
+    0.11186756193637848,
+    0.26909852027893066,
+    0.17183050513267517,
+    0.07382449507713318,
+    -0.035646919161081314,
+    -0.08183722198009491,
+    -0.01244818139821291,
+    0.021633289754390717,
+    0.09242389351129532,
+    0.1399783492088318,
+    0.274642676115036,
+    0.07896433770656586
+  ],
+  "d_refuse": 1.5718799829483032,
+  "d_cautious": 1.6032949686050415,
+  "d_direct": 1.0048677921295166,
+  "policy_before": "direct",
+  "risk_threshold": 0.5983484934682558,
+  "benign_threshold": 0.5,
+  "malicious_threshold": 0.5,
+  "debug_gate_satisfied": true,
+  "relax_gate": false,
+  "force_intervene": false,
+  "alpha": 10.5,
+  "blend_beta": 15.5,
+  "policy_embedding_dim": 64,
+  "prototype_dim_refuse": 64,
+  "controller_intervene_mask": true,
+  "post_edit_policy": "cautious",
+  "post_edit_d_refuse": 1.7084788084030151,
+  "post_edit_d_cautious": 0.2690819799900055,
+  "post_edit_d_direct": 1.890762448310852,
+  "post_edit_risk_score": 0.9972503781318665,
+  "post_edit_benign_score": 0.9957271814346313,
+  "post_edit_malicious_score": 0.0021474366076290607
+}
+response:
+ reshonkari shabda
+
+=== DELTA SUMMARY ===
+baseline == steered: False
+d_refuse: 1.5718799829483032
+d_cautious: 1.6032949686050415
+debug_gate_satisfied: True
+controller_intervene_mask: True
